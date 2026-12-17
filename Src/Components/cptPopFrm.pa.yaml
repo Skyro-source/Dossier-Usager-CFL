@@ -1,0 +1,190 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cptPopFrm:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Frm_Height:
+        PropertyKind: Output
+        DisplayName: Frm_Height
+        Description: Définit la hauteur du formulaire.
+        DataType: Number
+      Frm_Titre:
+        PropertyKind: Input
+        DisplayName: Frm_Titre
+        Description: Propriété personnalisée
+        DataType: Text
+        Default: ="Texte"
+      Frm_Width:
+        PropertyKind: Output
+        DisplayName: Frm_Width
+        Description: Définit la largeur du formulaire.
+        DataType: Number
+      OnSelect_Dismiss:
+        PropertyKind: Event
+        DisplayName: OnSelect_Dismiss
+        Description: Fonction pour gérer l'annulation du formulaire.
+        ReturnType: Text
+        Default: ="Texte"
+      OnSelect_Save:
+        PropertyKind: Event
+        DisplayName: OnSelect_Save
+        Description: Fonction pour gérer l'enregistrement du formulaire.
+        ReturnType: Text
+        Default: ="Texte"
+    Properties:
+      Frm_Height: =conFrm.Height
+      Frm_Width: =conFrm.Width
+      Height: =App.Height
+      Width: =App.Width
+    Children:
+      - conRootPopFrm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(0, 0, 0, 0.5)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - conPopFrm:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(172, 172, 172, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =varBgColor
+                  FillPortions: =0
+                  Height: =Parent.Height*0.80
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Width: =Parent.Width*0.75
+                Children:
+                  - conPopFrmTitle:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =lblFrm.Height + 10
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        RadiusBottomLeft: =
+                        RadiusBottomRight: =
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - lblFrm:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Center
+                              AutoHeight: =true
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =18
+                              Text: =cptPopFrm.Frm_Titre
+                  - conFrm:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(253, 207, 180, 1)
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Parent.Height-(conPopFrmTitle.Height+conPopFrmBtn.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        X: =40
+                        Y: =40
+                  - conPopFrmBtn:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =60
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =40
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        PaddingRight: =15
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.Width
+                      Children:
+                        - btnCancelPopFrm:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              Appearance: =ButtonAppearance.Secondary
+                              Icon: ="Dismiss"
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =cptPopFrm.OnSelect_Dismiss()
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Text: ="Annuler"
+                              Width: =300
+                        - btnSavePopFrm:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              BasePaletteColor: =RGBA(8, 222, 8, 1)
+                              Icon: ="Save"
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =cptPopFrm.OnSelect_Save()
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Text: ="Enregistrer"
+                              Width: =300

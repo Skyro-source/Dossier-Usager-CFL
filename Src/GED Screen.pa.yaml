@@ -1,0 +1,403 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  GED Screen:
+    Properties:
+      OnVisible: |-
+        =UpdateContext({ctxShowBtn1: true})
+    Children:
+      - imgBgGED:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootGED:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(247, 247, 247, 0.65)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingLeft: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =App.Width
+          Children:
+            - cptTitleGED:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  Height: =60
+                  OnSelect_Notifications: =Navigate('Notifications Screen')
+                  Titre: ="Modification Dossier"
+                  Width: =App.Width
+            - conGED:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 0)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =40
+                  PaddingRight: =40
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cptNameDossierGED:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        Height: =60
+                        OnSelect_BackHome: = Navigate('Home Screen')
+                        TitreDossier: ="Dossier de " & (varUsagerSelected.Civilit_x00e9_) & " " & (varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom)
+                        Width: =700
+                  - conDgGED:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 0.75)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - cptOngletsGED:
+                            Control: CanvasComponent
+                            ComponentName: cptOnglets
+                            Properties:
+                              Height: =40
+                              OnSelect_Onglet: ="Texte"
+                              Width: =App.Width
+                              var_Modif: =false
+                        - galFiltres:
+                            Control: ModernCardGallery@1.1.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              CardFill: =RGBA(255, 255, 255, 0)
+                              CardHeight: =160
+                              Description: =
+                              Height: =180
+                              Items: =fxGEDFiltre
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              MaxColumns: =5
+                              MinCardWidth: =180
+                              OnSelect: =
+                              SelectMultiple: =true
+                              Subtitle: |+
+                                =
+                              Title: =ThisItem.Text
+                              TitleColor: =Color.Black
+                              Width: =Parent.Width
+                              X: =40
+                              Y: =40
+                        - conGEDHeader:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                            Children:
+                              - conGEDRecherche:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =5
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - icoLoupe:
+                                        Control: ModernIcon@1.1.3
+                                        Properties:
+                                          BorderColor: =RGBA(53, 61, 63, 1)
+                                          Icon: ="Search"
+                                          IconColor: =RGBA(0, 0, 0, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                    - txtRecherche:
+                                        Control: ModernTextInput@1.1.4
+                                        Properties:
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Placeholder: ="Chercher un document par nom"
+                                    - btnReset:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =btnReset.Width
+                                          Icon: ="Dismiss"
+                                          Layout: =ButtonLayout.IconOnly
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: =Reset(txtRecherche)
+                                          Size: =16
+                                          Width: =26
+                                    - btnRefreshGED:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          Appearance: =ButtonAppearance.Transparent
+                                          Icon: ="ArrowClockwise"
+                                          Layout: =ButtonLayout.IconOnly
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: =Refresh(var_GEDCFL)
+                                          Size: =20
+                                          Text: =
+                                          Width: =48
+                              - conBtnGED:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =40
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =10
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    X: =40
+                                    Y: =40
+                                  Children:
+                                    - btnAjouter:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BasePaletteColor: =RGBA(5, 102, 178, 1)
+                                          Icon: ="Add"
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |
+                                            =UpdateContext({ctxBaseDocGED: true}); 
+                                            cptBaseDocGED.ResetChamps()
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Text: ="Nouveau"
+                                          Visible: =!ctxSelectMultiple
+                                          Width: =128
+                                    - btnSelectionMultiple:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Icon: ="Delete"
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |
+                                            =UpdateContext({ctxSelectMultiple : true}); // Permet d'activer la sélection multiple
+                                            UpdateContext({ctxShowBtn1 : false});
+                                            UpdateContext({ctxShowBtn2 : true});
+                                            Reset(galGED)
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Text: ="Supprimer des documents"
+                                          Visible: =ctxShowBtn1
+                                          Width: =220
+                                    - btnAnnulerGED:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =ButtonAppearance.Secondary
+                                          DisplayMode: =
+                                          Icon: ="Dismiss"
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =UpdateContext({ctxSelectMultiple : false}); // Permet d'activer la sélection multiple
+                                            UpdateContext({ctxShowBtn1 : true});
+                                            UpdateContext({ctxShowBtn2 : false});
+                                            Reset(galGED)
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Text: ="Annuler"
+                                          Visible: =ctxShowBtn2
+                                          Width: =128
+                                    - btnSupprimerGED:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DisplayMode: |-
+                                            =If(CountRows(galGED.SelectedItems) > 0,
+                                                DisplayMode.Edit,
+                                                DisplayMode.Disabled
+                                            )
+                                          Icon: ="Delete"
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |
+                                            =UpdateContext({ctxDelete : true}); 
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Text: ="Supprimer"
+                                          Visible: =ctxShowBtn2
+                                          Width: =128
+                        - conGalGED:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(255, 255, 255, 0)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              Width: =Parent.Width
+                            Children:
+                              - galGED:
+                                  Control: ModernCardGallery@1.1.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    CardFill: =RGBA(255, 255, 255, 0)
+                                    CardHeight: =240
+                                    Description: =ThisItem.'ID de ressource de conformité'
+                                    FillPortions: =1
+                                    HeaderImage: =
+                                    Image: =ThisItem.Miniature.Large
+                                    Items: "=If(\n    CountRows(galFiltres.SelectedItems.Text) > 0, // Check si le nombre de cases sélectionées dans la gallerie est supérieure à 0\n    Filter( // Filtre avec le type du document\n        var_GEDCFL,\n        'Type document'.Value in galFiltres.SelectedItems.Text,\n        StartsWith(\n            Nom, txtRecherche.Text\n        ) \n        || txtRecherche.Text = Blank(),\n        Id_Personne = varUsagerSelected.ID\n    ),\n    \n    Filter( // Filtre identique mais sans le type du document\n        var_GEDCFL,\n        StartsWith(\n            Nom, txtRecherche.Text\n        ) \n        || txtRecherche.Text = Blank(),\n        Id_Personne = varUsagerSelected.ID\n    )\n)"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    MinCardWidth: =180
+                                    OnSelect: |-
+                                      =If(
+                                          ctxSelectMultiple = true,
+                                          false,
+                                          Launch(galGED.Selected.'Lien vers l’élément')
+                                      )
+                                    SelectMultiple: =true
+                                    ShowSelector: =ctxSelectMultiple
+                                    Subtitle: =ThisItem.'Type document'.Value
+                                    Title: =ThisItem.NomDoc
+      - cptPopSuppressionGED:
+          Control: CanvasComponent
+          ComponentName: cptPopSuppression
+          Properties:
+            Height: =App.Height
+            OnSelect_No: |-
+              =UpdateContext({ctxDelete : false}); // Masque le composant
+            OnSelect_Yes: |-
+              =Remove(var_GEDCFL, galGED.SelectedItems); // Supprime le/les élément(s) sélectionné du SharePoint
+              Refresh(var_GEDCFL); // Rafraichit le SharePoint
+              UpdateContext({ctxDelete : false}); // Masque le composant
+              UpdateContext({ctxSelectMultiple: false});
+              UpdateContext({ctxShowBtn1: true});
+              UpdateContext({ctxShowBtn2: false});
+            Visible: =ctxDelete
+            Width: =App.Width
+      - cptBaseDocGED:
+          Control: CanvasComponent
+          ComponentName: cptBaseDoc
+          Properties:
+            Btn_Dismiss: |-
+              =UpdateContext({ctxBaseDocGED: false})
+            Btn_Save: |
+              =// Formule pour créer le nom unique des fichiers
+              UpdateContext(
+                  {
+                      ctxNomDoc: With(
+                          {
+                              NomFichier: First(cptBaseDocGED.attGED).DisplayName,
+                              Extension: Last(
+                                  Split(
+                                      First(cptBaseDocGED.attGED).DisplayName,
+                                      "."
+                                  )
+                              ).Value
+                          },
+                          Left(
+                              NomFichier,
+                              Len(NomFichier) - Len(Extension) - 1
+                          ) & "_" & Text(GUID()) & "." & Extension
+                      )
+                  }
+              );
+              // Teste pour voir si le flux PowerAutomate échoue
+              IfError(
+                  'PowerAppV2->Créerunfichier'.Run( // Flux PowerAutomate
+                      cptBaseDocGED.drpTypeDocument.Value, // Type du fichier
+                      ctxNomDoc, // Nom d'affiche du fichier sur la liste
+                      varUsagerSelected.ID,// Id_personne
+                      {
+                          contentBytes: First(cptBaseDocGED.attGED).Value, // Contenu du fichier
+                          name: ctxNomDoc// Nom du fichier
+                      },
+                      First(cptBaseDocGED.attGED).DisplayName
+                  ),
+                  Notify( // Alerte pour si le flux échoue
+                      "Erreur Power Automate : " & FirstError.Message,
+                      NotificationType.Error
+                  )
+              );
+              UpdateContext({ctxRefresh: true});
+              UpdateContext({ctxBaseDocGED: false}); // Ferme le pop-up
+              Notify("La pièce jointe à été envoyé avec succès.");
+            Height: =App.Height
+            Visible: =ctxBaseDocGED
+            Width: =App.Width
+      - tmrGED:
+          Control: Timer@2.1.1
+          Properties:
+            Duration: =5000
+            OnTimerEnd: |-
+              =Refresh(var_GEDCFL);
+              UpdateContext({ctxRefresh: false})
+            Reset: =!ctxRefresh
+            Start: =ctxRefresh
+            Visible: =false
+            X: =603

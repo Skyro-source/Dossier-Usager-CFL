@@ -1,0 +1,904 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Suivi Screen:
+    Properties:
+      Fill: =RGBA(0, 0, 0, 0)
+    Children:
+      - imgBgSuivi:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootSuivi:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(247, 247, 247, 0.65)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingLeft: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =App.Width
+          Children:
+            - cptTitleSuivi:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  Height: =60
+                  OnSelect_Notifications: =Navigate('Notifications Screen')
+                  Titre: ="Modification Dossier"
+                  Width: =App.Width
+            - conSuivi:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =40
+                  PaddingRight: =40
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cptNameDossierSuivi:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        Height: =60
+                        OnSelect_BackHome: = Navigate('Home Screen')
+                        TitreDossier: ="Dossier de " & (varUsagerSelected.Civilit_x00e9_) & " " & (varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom)
+                        Width: =700
+                  - conDgSuivi:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 0.75)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - cptOngletsSuivi:
+                            Control: CanvasComponent
+                            ComponentName: cptOnglets
+                            Properties:
+                              Height: =40
+                              OnSelect_Onglet: ="Texte"
+                              Width: =App.Width
+                              var_Modif: =false
+                        - conBtnSuivi:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              X: =40
+                              Y: =40
+                            Children:
+                              - btnAddSuivi:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =RGBA(5, 102, 178, 1)
+                                    DisplayMode: |+
+                                      =If(CountRows(dgSuivi.SelectedItems) > 0, // Désactive le bouton si il y'a une ligne dans le tableau sélectionné
+                                          DisplayMode.Disabled,
+                                          DisplayMode.Edit
+                                      )
+                                    Icon: ="Add"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =UpdateContext({ctxFrmSuivi : true}); // Affiche le formulaire pour créer un nouveau suivi (frmSuivi & cptPopFrmSuivi)
+                                      UpdateContext({ctxSuiviSelected : Blank()}); // Rend la variable vide pour pas qu'il y'ait de conflit si nous avons éditer un enregistrement précedemment
+                                      UpdateContext({ctxFrmMode : FormMode.New}); // Passe le formulaire en mode "Nouveau"
+                                    Text: ="Nouveau"
+                                    Width: =136
+                                    X: =40
+                                    Y: =40
+                              - btnSupprimerSuivi:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DisplayMode: |-
+                                      =If(CountRows(dgSuivi.SelectedItems) > 0, // Affiche le bouton seulement si il y'a une ligne dans le tableau sélectionné
+                                          DisplayMode.Edit,
+                                          DisplayMode.Disabled
+                                      )
+                                    Icon: ="Delete"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =// Permet d'affficher le pop-up de suppression (cptPopSuppression)
+                                      UpdateContext({ctxDelete : true})
+                                    RadiusBottomLeft: =5
+                                    RadiusBottomRight: =5
+                                    RadiusTopLeft: =5
+                                    RadiusTopRight: =5
+                                    Text: ="Supprimer"
+                                    Width: =136
+                        - conDgSuiviWrapper1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =1
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width
+                            Children:
+                              - conDgSuiviWrapper2:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(172, 172, 172, 1)
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =10
+                                    PaddingTop: =5
+                                    RadiusBottomLeft: =15
+                                    RadiusBottomRight: =15
+                                    RadiusTopLeft: =15
+                                    RadiusTopRight: =15
+                                  Children:
+                                    - dgSuivi:
+                                        Control: ModernDataGrid@1.8.0
+                                        Properties:
+                                          BorderColor: =RGBA(172, 172, 172, 1)
+                                          BorderStyle: =BorderStyle.Solid
+                                          BorderThickness: =0
+                                          Fill: =RGBA(255, 255, 255, 0)
+                                          Height: |-
+                                            =// Ajuste la taille automatiquement en fonction du nombre d'éléments dans le tableau
+                                            100 + dgSuivi.ItemsCount*50
+                                          Items: |-
+                                            =// Filtre les éléments pour que ce soit seulement ceux du dossier visonné
+                                            Filter([@var_SuiviPersonnesCFL], 'Nom de la personne'.Id = varUsagerSelected.ID)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =15
+                                          RadiusBottomRight: =15
+                                          RadiusTopLeft: =15
+                                          RadiusTopRight: =15
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - dgcBtnSuivi:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Button
+                                              IsLocked: true
+                                              Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                FieldDisplayName: ="%DATACARD_FIELD_DISPLAYNAME.ID%"
+                                                FieldName: ="ID"
+                                                FieldVariantName: ="buttonColumn"
+                                                Icon: ="Edit"
+                                                OnSelect: |-
+                                                  =UpdateContext({ctxFrmSuivi : true}); // Affiche le formulaire pour créer un nouveau suivi (frmSuivi & cptPopFrmSuivi)
+                                                  UpdateContext({ctxFrmMode : FormMode.Edit}); // Passe le formulaire en mode "Modifier"
+                                                  UpdateContext({ctxSuiviSelected : ThisItem}); // Permet de savoir quel élément à éditer
+                                                Text: =%QUALIFIED_DATACARD_FIELD_VALUE.ID%
+                                                Width: =36
+                                          - dgcCommentairesSuivi:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Commentaires contact"
+                                                FieldName: ="Commentairescontact"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Commentaires contact'
+                                                Width: =Parent.Width*0.24
+                                                Wrap: =true
+                                          - dgcDateRenouvellement:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de renouvellement"
+                                                FieldName: ="Datederenouvellement"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de renouvellement'
+                                                Width: =Parent.Width*0.11
+                                          - dgcDemarches:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: OptionSetArray
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Démarches réalisées"
+                                                FieldName: ="D_x00e9_marchesr_x00e9_alis_x00e"
+                                                FieldVariantName: ="optionSetArrayColumn"
+                                                Text: =Concat(ThisItem.'Démarches réalisées', Value, "; ")
+                                                Width: =Parent.Width*0.12
+                                                Wrap: =true
+                                          - dgcObjetSuivi:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: OptionSetArray
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Objet du suivi"
+                                                FieldName: ="Objetdusuivi"
+                                                FieldVariantName: ="optionSetArrayColumn"
+                                                Text: =Concat(ThisItem.'Objet du suivi', Value, "; ")
+                                                Width: =Parent.Width*0.12
+                                                Wrap: =true
+                                          - dgcDateContact:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date contact"
+                                                FieldName: ="Datecontact"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date contact'
+                                                Width: =Parent.Width*0.11
+                                          - dgcReferentSuivi:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Référent"
+                                                FieldName: ="R_x00e9_f_x00e9_rent"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Référent.DisplayName
+                                                Width: =Parent.Width*0.10608
+                                          - dgcTypeContact:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Type de contact"
+                                                FieldName: ="Typedecontact"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Type de contact'.Value
+                                                Width: =Parent.Width*0.10608
+      - cptPopSuppressionSuivi:
+          Control: CanvasComponent
+          ComponentName: cptPopSuppression
+          Properties:
+            Height: =App.Height
+            OnSelect_No: |-
+              =UpdateContext({ctxDelete : false}); // Masque le composant
+            OnSelect_Yes: |-
+              =Remove(var_SuiviPersonnesCFL, dgSuivi.SelectedItems); // Supprime le/les élément(s) sélectionné du SharePoint
+              Refresh(var_SuiviPersonnesCFL); // Rafraichit le SharePoint
+              UpdateContext({ctxDelete : false}); // Masque le composant
+            Visible: =ctxDelete
+            Width: =App.Width
+      - cptPopFrmSuivi:
+          Control: CanvasComponent
+          ComponentName: cptPopFrm
+          Properties:
+            Frm_Titre: |-
+              =If(ctxFrmMode = 1,
+                  "Nouvel élément",
+                  ctxFrmMode = 0, "Modifier l'élément"
+              )
+            Height: =App.Height
+            OnSelect_Dismiss: "=UpdateContext({ctxFrmSuivi : false}); // Masque le composant et le formulaire\r\nUpdateContext({ctxFrmMode : FormMode.View}) // Passe le formulaire en mode \"Vue\" "
+            OnSelect_Save: |-
+              =SubmitForm(frmSuivi); // Envoie le formulaire sur le SharePoint
+              UpdateContext({ctxFrmMode: FormMode.Edit}); // Passe le formulaire en mode "Vue"
+              UpdateContext({ctxSuiviSelected: frmSuivi.LastSubmit});
+              Refresh(var_EmploiCFL);
+            Visible: =ctxFrmSuivi
+            Width: =App.Width
+      - conFrmSuivi:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =cptPopFrmSuivi.Frm_Height-20
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =7
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =
+            Visible: =ctxFrmSuivi
+            Width: =cptPopFrmSuivi.Frm_Width-20
+            X: =(Parent.Width-Self.Width)/2
+            Y: =(Parent.Height-Self.Height)*0.47
+          Children:
+            - frmSuivi:
+                Control: Form@2.4.4
+                Variant: Modern
+                Layout: Vertical
+                Properties:
+                  DataSource: =var_SuiviPersonnesCFL
+                  DefaultMode: =ctxFrmMode
+                  Height: =cptPopFrmSuivi.Frm_Height
+                  Item: =ctxSuiviSelected
+                  OnFailure: =Notify(frmSuivi.Error & " | " & frmSuivi.ErrorKind, NotificationType.Error)
+                  OnSuccess: |-
+                    =/**Patch([@var_GEDCFL];
+                        {Nom: DataCardValue22.LastAddedFile.DisplayName};
+                        {'Type document':DataCardValue13.Selected};
+                        {Id_Personne: varUsagerSelected.ID};
+                        {Id_Suivi: frmSuivi.LastSubmit.ID};
+                        {Id_Emploi: Blank()};
+                        {
+                    );;*/
+
+                    Notify("Enregistrement réussi");
+                  Visible: =ctxFrmSuivi
+                  Width: =cptPopFrmSuivi.Frm_Width
+                  X: =(Parent.Width-Self.Width)/2
+                  Y: =(Parent.Height-Self.Height)*0.47
+                Children:
+                  - crdDateContact:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernDateEdit
+                      Properties:
+                        DataField: ="Datecontact"
+                        Default: =ThisItem.'Date contact'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Date contact')
+                        Required: =true
+                        Update: =dteDateContact.SelectedDate
+                        Width: =Parent.Width*0.33
+                        X: =0
+                        Y: =0
+                      Children:
+                        - lblDateContact:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - dteDateContact:
+                            Control: ModernDatePicker@1.0.2
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              DefaultDate: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              IsEditable: =true
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblDateContact.Y + lblDateContact.Height + 4
+                  - crdReferentSuivi:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxEdit
+                      Properties:
+                        DataField: ="R_x00e9_f_x00e9_rent"
+                        Default: =ThisItem.Référent
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,Référent)
+                        Required: =true
+                        Update: |-
+                          ={
+                              Claims: "i:0#.f|membership|" & drpReferentSuivi.Selected.Mail,
+
+                              DisplayName: drpReferentSuivi.Selected.DisplayName,
+
+                              Email: drpReferentSuivi.Selected.Mail
+                          }
+                        Width: =Parent.Width*0.33
+                        X: =1
+                        Y: =0
+                      Children:
+                        - lblReferentSuivi:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpReferentSuivi:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              DefaultSelectedItems: |-
+                                =If(ctxFrmMode = 1,
+                                    {
+                                        Claims: "i:0#.f|membership|" & User().Email,
+                                        DisplayName: User().FullName,
+                                        Email: User().Email
+                                    }
+                                ,
+                                Parent.Default
+                                )
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.DisplayName
+                              Items: =ColUsersService
+                              SelectMultiple: =false
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblReferentSuivi.Y + lblReferentSuivi.Height + 4
+                  - crdTypeContact:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxEdit
+                      Properties:
+                        DataField: ="Typedecontact"
+                        Default: =ThisItem.'Type de contact'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Type de contact')
+                        Height: =43
+                        Required: =true
+                        Update: =drpTypeContact.Selected
+                        Width: =Parent.Width*0.33
+                        X: =2
+                        Y: =0
+                      Children:
+                        - lblTypeContact:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpTypeContact:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DefaultSelectedItems: =[Parent.Default]
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_SuiviPersonnesCFL].'Type de contact')
+                              SelectMultiple: =false
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblTypeContact.Y + lblTypeContact.Height + 4
+                        - StarVisible43_1:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Center
+                              Color: =Color.Red
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Text: ="*"
+                              Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                              Width: =30
+                              Y: =lblTypeContact.Y
+                  - crdObjetSuivi:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxMultiSelectEdit
+                      Properties:
+                        DataField: ="Objetdusuivi"
+                        Default: =ThisItem.'Objet du suivi'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Objet du suivi')
+                        Required: =true
+                        Update: =drpObjetSuivi.SelectedItems
+                        Width: =Parent.Width*0.33
+                        X: =0
+                        Y: =1
+                      Children:
+                        - lblObjetSuivi:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpObjetSuivi:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DefaultSelectedItems: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_SuiviPersonnesCFL].'Objet du suivi')
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblObjetSuivi.Y + lblObjetSuivi.Height + 4
+                  - crdDemarches:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxMultiSelectEdit
+                      Properties:
+                        DataField: ="D_x00e9_marchesr_x00e9_alis_x00e"
+                        Default: =ThisItem.'Démarches réalisées'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Démarches réalisées')
+                        Required: =false
+                        Update: =drpDemarches.SelectedItems
+                        Width: =Parent.Width*0.33
+                        X: =1
+                        Y: =1
+                      Children:
+                        - lblDemarches:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpDemarches:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DefaultSelectedItems: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_SuiviPersonnesCFL].'Démarches réalisées')
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblDemarches.Y + lblDemarches.Height + 4
+                  - crdDateRenouvellement:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernDateEdit
+                      Properties:
+                        DataField: ="Datederenouvellement"
+                        Default: =ThisItem.'Date de renouvellement'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Date de renouvellement')
+                        Required: =false
+                        Update: =dteDateRenouvellement.SelectedDate
+                        Width: =Parent.Width*0.33
+                        X: =2
+                        Y: =1
+                      Children:
+                        - lblDateRenouvellement:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - dteDateRenouvellement:
+                            Control: ModernDatePicker@1.0.2
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              DefaultDate: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              IsEditable: =true
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblDateRenouvellement.Y + lblDateRenouvellement.Height + 4
+                  - crdCommentaires:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernTextualEdit
+                      Properties:
+                        DataField: ="Commentairescontact"
+                        Default: =ThisItem.'Commentaires contact'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Commentaires contact')
+                        Height: |+
+                          =Parent.Height-Self.Y
+                        MaxLength: =DataSourceInfo([@var_SuiviPersonnesCFL], DataSourceInfo.MaxLength, 'Commentaires contact')
+                        Required: =false
+                        Update: =txtCommentaires.Text
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =2
+                      Children:
+                        - lblCommentaires:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - txtCommentaires:
+                            Control: ModernTextInput@1.1.4
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              Default: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =Parent.Height-Self.Y
+                              MaxLength: =Parent.MaxLength
+                              Placeholder: =""
+                              Required: =Parent.Required
+                              Type: =TextInputType.Multiline
+                              ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                              Width: =Parent.Width-48
+                              X: =24
+                              Y: =43
+                  - crdNomPersonne:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxEdit
+                      Properties:
+                        DataField: ="Nomdelapersonne"
+                        Default: =ThisItem.'Nom de la personne'
+                        DisplayName: =DataSourceInfo([@var_SuiviPersonnesCFL],DataSourceInfo.DisplayName,'Nom de la personne')
+                        Required: =true
+                        Update: ={Id:varUsagerSelected.ID,Value:varUsagerSelected.'Nom et prénom'}
+                        Visible: =false
+                        Width: =341
+                        X: =0
+                        Y: =3
+                      Children:
+                        - lblNomPersonne:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpNomPersonne:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              DefaultSelectedItems: |-
+                                =If(ctxFrmMode = 1,
+                                [{Id:varUsagerSelected.ID, Value:varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom}],
+                                [Parent.Default]
+                                )
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_SuiviPersonnesCFL].'Nom de la personne')
+                              SelectMultiple: =false
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblNomPersonne.Y + lblNomPersonne.Height + 4
+                        - ErrorMessage1:
+                            Control: ModernText@1.0.2
+                            MetadataKey: ErrorMessage
+                            Properties:
+                              Height: =30
+                              Size: =14
+                              Text: =Parent.Error
+                              Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =drpNomPersonne.Y + drpNomPersonne.Height
+                        - StarVisible1:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldRequired
+                            Properties:
+                              Align: =Align.Center
+                              Color: =Color.Red
+                              Height: =lblNomPersonne.Height
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Text: ="*"
+                              Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                              Width: =30
+                              Y: =lblNomPersonne.Y
+            - lblPieceJointesSuivi:
+                Control: ModernText@1.0.2
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =
+                  PaddingLeft: =24
+                  PaddingTop: =
+                  Text: ="Pièces jointes"
+                  Visible: =If(ctxFrmMode = 1, false, true)
+            - conGEDSuivi:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =varConBorderColor
+                  BorderStyle: =varConBorderStyle
+                  BorderThickness: =varConBorderThickness
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =160
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Visible: =If(ctxFrmMode = 1, false, true)
+                  Width: =Parent.Width - 50
+                Children:
+                  - galGEDSuivi:
+                      Control: ModernCardGallery@1.1.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        CardHeight: =140
+                        Description: =ThisItem.'Balise de couleur'
+                        FillPortions: =1
+                        HeaderImage: =
+                        Image: =ThisItem.Miniature.Large
+                        Items: |-
+                          =Filter(
+                              var_GEDCFL,
+                              Id_Suivi = ctxSuiviSelected.ID
+                          )
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        MinCardWidth: =110
+                        Selectable: =false
+                        Subtitle: =ThisItem.'ID de ressource de conformité'
+                        Title: =ThisItem.'Nom de fichier avec l’extension'
+                        Visible: =If(ctxFrmMode = 1, false, true)
+            - btnAjouterDoc:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  Icon: ="Add"
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =UpdateContext({ctxBaseDocSuivi: true}); 
+                    cptBaseDocSuivi.ResetChamps()
+                  Text: ="Ajouter un document"
+                  Visible: =If(ctxFrmMode = 1, false, true)
+                  Width: =200
+      - cptBaseDocSuivi:
+          Control: CanvasComponent
+          ComponentName: cptBaseDoc
+          Properties:
+            Btn_Dismiss: |-
+              =UpdateContext({ctxBaseDocSuivi: false})
+            Btn_Save: |-
+              =// Formule pour mettre la date et heure de création dans le nom du document
+              UpdateContext({ctxNomDoc:First(Split(First(cptBaseDocSuivi.attGED).DisplayName,".")).Value&"-"&Text(Now(),"yyyy-mm-dd-hh_mm_ss") &"."& Last(Split(First(cptBaseDocSuivi.attGED).DisplayName,".")).Value});
+
+              // Teste pour voir si le flux PowerAutomate échoue
+              IfError(
+                  'PowerAppV2->Créerunfichier'.Run( // Flux PowerAutomate
+                      cptBaseDocSuivi.drpTypeDocument.Value, // Type du fichier
+                      ctxNomDoc, // Nom d'affiche du fichier sur la liste
+                      varUsagerSelected.ID, // Id_personne
+                      {
+                          contentBytes: First(cptBaseDocSuivi.attGED).Value, // Contenu du fichier
+                          name: ctxNomDoc // Nom du fichier
+                      },
+                      First(cptBaseDocSuivi.attGED).DisplayName, // NomDoc, créé pour que deux fichiers puisse avoir le même nom d'affichage mais ne pas se superposer
+                      {number_1: ctxSuiviSelected.ID} // Id_Suivi
+                  ),
+
+                  Notify( // Alerte pour si le flux échoue
+                      "Erreur Power Automate : " & FirstError.Message,
+                      NotificationType.Error
+                  )
+              );
+
+              UpdateContext({ctxRefresh: true});
+              UpdateContext({ctxBaseDocSuivi: false}); // Ferme le pop-up
+              Notify("La pièce jointe à été envoyé avec succès.");
+            Height: =App.Height
+            Visible: =ctxBaseDocSuivi
+            Width: =App.Width
+      - tmrSuivi:
+          Control: Timer@2.1.1
+          Properties:
+            Duration: =5000
+            OnTimerEnd: |-
+              =Refresh(var_GEDCFL);
+              UpdateContext({ctxRefresh: false})
+            Reset: =!ctxRefresh
+            Start: =ctxRefresh
+            Visible: =false
+            X: =623
+            Y: =20

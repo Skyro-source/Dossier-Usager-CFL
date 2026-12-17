@@ -1,0 +1,67 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cptOnglets:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      OnSelect_Onglet:
+        PropertyKind: Event
+        DisplayName: OnSelect_Onglet
+        Description: Permet de gérer la navigation et les enregistrements.
+        ReturnType: Text
+        Default: ="Texte"
+      var_Modif:
+        PropertyKind: Input
+        DisplayName: var_Modif
+        Description: Variable de modification du formulaire.
+        DataType: Boolean
+        Default: =true
+    Properties:
+      Height: =40
+      Width: =App.Width
+    Children:
+      - galBtn:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0
+          Properties:
+            Height: =40
+            Items: "=[\r\n    {Value:\"Infos. générales\", \r\n    ID:1,\r\n    Link:'Infos. generales Screen',\r\n    Icon:\"AppsList\"},\r\n\r\n    {Value:\"Suivi\",\r\n    ID:2,\r\n    Link:'Suivi Screen',\r\n    Icon:\"BookContacts\"},\r\n\r\n    {Value:\"Emploi\",\r\n    ID:3,\r\n    Link:'Emploi Screen',\r\n    Icon:\"BriefcaseMedical\"},\r\n    \r\n    {Value:\"Logement\",\r\n    ID:4,\r\n    Link:'Logement Screen',\r\n    Icon:\"Building\"},\r\n\r\n    {Value:\"Gestion documentaire\",\r\n    ID:5,\r\n    Link:'GED Screen',\r\n    Icon:\"Attach\"},\r\n]"
+            ShowNavigation: =true
+            TemplateSize: =Parent.Width/galBtn.AllItemsCount
+            Width: =Parent.Width
+            WrapCount: =0
+          Children:
+            - btnOnglet:
+                Control: ModernButton@1.0.0
+                Properties:
+                  Appearance: =If(App.ActiveScreen = ThisItem.Link, ButtonAppearance.Subtle, ButtonAppearance.Primary)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: =If(App.ActiveScreen = ThisItem.Link, RGBA(0, 0, 0, 1), RGBA(255, 255, 255, 1))
+                  Height: =40
+                  Icon: =ThisItem.Icon
+                  OnSelect: |+
+                    =If(cptOnglets.var_Modif,
+                        cptOnglets.OnSelect_Onglet(),
+                        Navigate(ThisItem.Link, ScreenTransition.None) // Navigation vers l'onglet sélectionné
+                    )
+
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  RadiusBottomLeft: |+
+                    =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =If(ThisItem.ID = 1, 15, 0)
+                  RadiusTopRight: =If(ThisItem.ID = galBtn.AllItemsCount, 15, 0)
+                  Size: =16
+                  Text: =ThisItem.Value
+                  Width: =Parent.Width/galBtn.AllItemsCount

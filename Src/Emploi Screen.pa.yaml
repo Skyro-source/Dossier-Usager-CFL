@@ -1,0 +1,747 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Emploi Screen:
+    Children:
+      - imgBgEmploi:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootEmploi:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(247, 247, 247, 0.65)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingLeft: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =App.Width
+          Children:
+            - cptTitleEmploi:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  Height: =60
+                  OnSelect_Notifications: =Navigate('Notifications Screen')
+                  Titre: ="Modification Dossier"
+                  Width: =App.Width
+            - conEmploi:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 0)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =40
+                  PaddingRight: =40
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cptNameDossierEmploi:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        Height: =60
+                        OnSelect_BackHome: = Navigate('Home Screen')
+                        TitreDossier: ="Dossier de " & (varUsagerSelected.Civilit_x00e9_) & " " & (varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom)
+                        Width: =700
+                  - conDgEmploi:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 0.75)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - cptOngletsEmploi:
+                            Control: CanvasComponent
+                            ComponentName: cptOnglets
+                            Properties:
+                              Height: =40
+                              OnSelect_Onglet: ="Texte"
+                              Width: =App.Width
+                              var_Modif: =false
+                        - conBtnEmploi:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              X: =40
+                              Y: =40
+                            Children:
+                              - btnAddEmploi:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BasePaletteColor: =RGBA(5, 102, 178, 1)
+                                    DisplayMode: |-
+                                      =If(CountRows(dgEmploi.SelectedItems) > 0, // Désactive le bouton si il y'a une ligne dans le tableau sélectionné
+                                          DisplayMode.Disabled,
+                                          DisplayMode.Edit
+                                      )
+                                    Icon: ="Add"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =UpdateContext({ctxFrmEmploi : true});
+                                      UpdateContext({ctxFrmMode : FormMode.New});
+                                      UpdateContext({ctxEmploiSelected: Blank()});
+                                    Text: ="Nouveau"
+                                    Width: =136
+                                    X: =40
+                                    Y: =40
+                              - btnSupprimerEmploi:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DisplayMode: |-
+                                      =If(CountRows(dgEmploi.SelectedItems) > 0, // Affiche le bouton seulement si il y'a une ligne dans le tableau sélectionné
+                                          DisplayMode.Edit,
+                                          DisplayMode.Disabled
+                                      )
+                                    Icon: ="Delete"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =// Permet d'affficher le pop-up de suppression (cptPopSuppression)
+                                      UpdateContext({ctxDelete : true})
+                                    RadiusBottomLeft: =5
+                                    RadiusBottomRight: =5
+                                    RadiusTopLeft: =5
+                                    RadiusTopRight: =5
+                                    Text: ="Supprimer"
+                                    Width: =136
+                        - conDgEmploiWrap1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(255, 255, 255, 0)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =1
+                              Width: =Parent.Width
+                            Children:
+                              - conDgEmploiWrap2:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(172, 172, 172, 1)
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =RGBA(255, 255, 255, 0)
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingTop: =5
+                                    RadiusBottomLeft: =15
+                                    RadiusBottomRight: =15
+                                    RadiusTopLeft: =15
+                                    RadiusTopRight: =15
+                                    Width: =Parent.Width
+                                  Children:
+                                    - dgEmploi:
+                                        Control: ModernDataGrid@1.8.0
+                                        Properties:
+                                          BorderColor: =RGBA(172, 172, 172, 1)
+                                          BorderStyle: =BorderStyle.Solid
+                                          BorderThickness: =0
+                                          Fill: =RGBA(255, 255, 255, 0)
+                                          Height: =50 + dgEmploi.ItemsCount*50
+                                          Items: =Filter([@var_EmploiCFL], 'Nom de la personne'.Id = varUsagerSelected.ID)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =15
+                                          RadiusBottomRight: =15
+                                          RadiusTopLeft: =15
+                                          RadiusTopRight: =15
+                                        Children:
+                                          - dgcBtnEmploi:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Button
+                                              IsLocked: true
+                                              Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                FieldName: ="ID"
+                                                FieldVariantName: ="buttonColumn"
+                                                Icon: ="Edit"
+                                                OnSelect: |-
+                                                  =UpdateContext({ctxFrmEmploi : true});
+                                                  UpdateContext({ctxFrmMode : FormMode.Edit});
+                                                  UpdateContext({ctxEmploiSelected: ThisItem})
+                                                Width: =30
+                                          - dgcCommentaires:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Commentaires"
+                                                FieldName: ="Commentaires"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Commentaires
+                                                Width: =Parent.Width*0.40
+                                                Wrap: =true
+                                          - dgcTempsHebdo:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Number
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Temps hébdomadaire"
+                                                FieldName: ="Tempsh_x00e9_bdomadaire"
+                                                FieldVariantName: ="numberColumn"
+                                                Value: =ThisItem.'Temps hébdomadaire'
+                                                Width: =Parent.Width*0.12
+                                          - dgcTypeContrat:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Type de contrat"
+                                                FieldName: ="Typedecontrat"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Type de contrat'.Value
+                                                Width: =Parent.Width*0.12
+                                          - dgcDateFinContrat:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de fin du contrat"
+                                                FieldName: ="Datedefinducontrat"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de fin du contrat'
+                                                Width: =Parent.Width*0.13
+                                          - dgcDateDebutContrat:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de début du contrat"
+                                                FieldName: ="Dateded_x00e9_butducontrat"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de début du contrat'
+                                                Width: =Parent.Width*0.13
+      - cptPopSuppressionEmploi:
+          Control: CanvasComponent
+          ComponentName: cptPopSuppression
+          Properties:
+            Height: =App.Height
+            OnSelect_No: |-
+              =UpdateContext({ctxDelete : false}); // Masque le composant
+            OnSelect_Yes: |-
+              =Remove(var_EmploiCFL, dgEmploi.SelectedItems); // Supprime le/les élément(s) sélectionné du SharePoint
+              Refresh(var_EmploiCFL); // Rafraichit le SharePoint
+              UpdateContext({ctxDelete : false}); // Masque le composant
+            Visible: =ctxDelete
+            Width: =App.Width
+      - cptPopFrmEmploi:
+          Control: CanvasComponent
+          ComponentName: cptPopFrm
+          Properties:
+            Frm_Titre: |-
+              =If(ctxFrmMode = 1,
+                  "Nouvel élément",
+                  ctxFrmMode = 0, "Modifier l'élément"
+              )
+            Height: =App.Height
+            OnSelect_Dismiss: |-
+              =UpdateContext({ctxFrmEmploi : false});
+              UpdateContext({ctxFrmMode : FormMode.View})
+            OnSelect_Save: |-
+              =SubmitForm(frmEmploi); // Envoie le formulaire sur le SharePoint
+              UpdateContext({ctxFrmMode: FormMode.Edit}); // Passe le formulaire en mode "Vue"
+              Refresh(var_EmploiCFL);
+            Visible: =ctxFrmEmploi
+            Width: =App.Width
+      - conFrmEmploi:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =cptPopFrmEmploi.Frm_Height-20
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =
+            Visible: =ctxFrmEmploi
+            Width: =cptPopFrmEmploi.Frm_Width-20
+            X: =(Parent.Width-Self.Width)/2
+            Y: =(Parent.Height-Self.Height)*0.47
+          Children:
+            - frmEmploi:
+                Control: Form@2.4.4
+                Variant: Modern
+                Layout: Vertical
+                Properties:
+                  DataSource: =var_EmploiCFL
+                  DefaultMode: =ctxFrmMode
+                  Height: =cptPopFrmEmploi.Frm_Height
+                  Item: =ctxEmploiSelected
+                  NumberOfColumns: =2
+                  OnFailure: =Notify(frmEmploi.Error & " | " & frmEmploi.ErrorKind, NotificationType.Error)
+                  OnSuccess: =Notify("Enregistrement réussi")
+                  Visible: =ctxFrmEmploi
+                  Width: =cptPopFrmEmploi.Frm_Width
+                  X: =(Parent.Width-Self.Width)/2
+                  Y: =(Parent.Height-Self.Height)*0.47
+                Children:
+                  - crdDateDebutContrat:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernDateEdit
+                      Properties:
+                        DataField: ="Dateded_x00e9_butducontrat"
+                        Default: =ThisItem.'Date de début du contrat'
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,Dateded_x00e9_butducontrat)
+                        Required: =true
+                        Update: =dteDateDebutContrat.SelectedDate
+                        Width: =Parent.Width*0.50
+                        X: =0
+                        Y: =0
+                      Children:
+                        - lblDateDebutContrat:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - dteDateDebutContrat:
+                            Control: ModernDatePicker@1.0.2
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DefaultDate: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              Format: =DatePickerFormat.Short
+                              IsEditable: =true
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblDateDebutContrat.Y + lblDateDebutContrat.Height + 4
+                  - crdDateFinContrat:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernDateEdit
+                      Properties:
+                        DataField: ="Datedefinducontrat"
+                        Default: =ThisItem.'Date de fin du contrat'
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,Datedefinducontrat)
+                        Required: =false
+                        Update: =dteDateFinContrat.SelectedDate
+                        Width: =Parent.Width*0.50
+                        X: =1
+                        Y: =0
+                      Children:
+                        - lblDateFinContrat:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - dteDateFinContrat:
+                            Control: ModernDatePicker@1.0.2
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DefaultDate: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              Format: =DatePickerFormat.Short
+                              IsEditable: =true
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblDateFinContrat.Y + lblDateFinContrat.Height + 4
+                  - crdTypeContrat:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxEdit
+                      Properties:
+                        DataField: ="Typedecontrat"
+                        Default: =ThisItem.'Type de contrat'
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,Typedecontrat)
+                        Required: =true
+                        Update: =drpTypeContrat.Selected
+                        Width: =Parent.Width*0.50
+                        X: =0
+                        Y: =1
+                      Children:
+                        - lblTypeContrat:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpTypeContrat:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              DefaultSelectedItems: =[Parent.Default]
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_EmploiCFL].Typedecontrat)
+                              SelectMultiple: =false
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblTypeContrat.Y + lblTypeContrat.Height + 4
+                  - crdTempsHebdo:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernNumberEdit
+                      Properties:
+                        DataField: ="Tempsh_x00e9_bdomadaire"
+                        Default: =ThisItem.'Temps hébdomadaire'
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,Tempsh_x00e9_bdomadaire)
+                        Max: =DataSourceInfo([@var_EmploiCFL], DataSourceInfo.MaxValue, Tempsh_x00e9_bdomadaire)
+                        Min: =DataSourceInfo([@var_EmploiCFL], DataSourceInfo.MinValue, Tempsh_x00e9_bdomadaire)
+                        Required: =true
+                        Update: =txtTempsHebdo.Value
+                        Width: =Parent.Width*0.50
+                        X: =1
+                        Y: =1
+                      Children:
+                        - lblTempsHebdo:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - txtTempsHebdo:
+                            Control: ModernNumberInput@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              Default: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              Max: =Parent.Max
+                              Min: =Parent.Min
+                              ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblTempsHebdo.Y + lblTempsHebdo.Height + 4
+                  - crdNomPersonneEmploi:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernComboBoxEdit
+                      Properties:
+                        DataField: ="Nomdelapersonne"
+                        Default: =ThisItem.'Nom de la personne'
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,'Nom de la personne')
+                        Required: =true
+                        Update: ={Id:varUsagerSelected.ID,Value:varUsagerSelected.'Nom et prénom'}
+                        Visible: =false
+                        Width: =511
+                        X: =0
+                        Y: =2
+                      Children:
+                        - lblNomPersonneEmploi:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - drpNomPersonneEmploi:
+                            Control: ModernCombobox@1.1.3
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              DefaultSelectedItems: |-
+                                =If(ctxFrmMode = 1,
+                                [{Id:varUsagerSelected.ID, Value:varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom}],
+                                [Parent.Default]
+                                )
+                              DisplayMode: =Parent.DisplayMode
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices([@var_EmploiCFL].Nomdelapersonne)
+                              SelectMultiple: =false
+                              Width: =Parent.Width - 48
+                              X: =24
+                              Y: =lblNomPersonneEmploi.Y + lblNomPersonneEmploi.Height + 4
+                  - crdCommentairesEmploi:
+                      Control: TypedDataCard@1.0.8
+                      Variant: ModernTextualEdit
+                      Properties:
+                        DataField: ="Commentaires"
+                        Default: =ThisItem.Commentaires
+                        DisplayName: =DataSourceInfo([@var_EmploiCFL],DataSourceInfo.DisplayName,Commentaires)
+                        Height: =Parent.Height-Self.Y
+                        MaxLength: =DataSourceInfo([@var_EmploiCFL], DataSourceInfo.MaxLength, Commentaires)
+                        Required: =false
+                        Update: =txtCommentairesEmploi.Text
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =3
+                      Children:
+                        - lblCommentairesEmploi:
+                            Control: ModernText@1.0.2
+                            MetadataKey: FieldName
+                            Properties:
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =Parent.DisplayName
+                              Width: =Parent.Width - 48
+                              Wrap: =false
+                              X: =24
+                              Y: =10
+                        - txtCommentairesEmploi:
+                            Control: ModernTextInput@1.1.4
+                            MetadataKey: FieldValue
+                            Properties:
+                              AccessibleLabel: =Parent.DisplayName
+                              Appearance: =Appearance.FilledLighter
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =1
+                              Default: =Parent.Default
+                              DisplayMode: =Parent.DisplayMode
+                              Height: =Parent.Height-Self.Y-5
+                              MaxLength: =Parent.MaxLength
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Required: =Parent.Required
+                              Type: =TextInputType.Multiline
+                              ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                              Width: =Parent.Width-48
+                              X: =24
+                              Y: =lblCommentairesEmploi.Y + lblCommentairesEmploi.Height + 4
+            - Container1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingRight: =24
+                Children:
+                  - lblPieceJointesEmploi:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FontWeight: =FontWeight.Semibold
+                        Height: =24
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =
+                        PaddingLeft: =24
+                        PaddingTop: =
+                        Text: ="Pièces jointes"
+                        Visible: =If(ctxFrmMode = 1, false, true)
+                        X: =40
+                        Y: =40
+                  - btnAjouterDocEmploi:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Icon: ="Add"
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =UpdateContext({ctxBaseDocEmploi: true}); 
+                          cptBaseDocEmploi.ResetChamps()
+                        Text: ="Ajouter un document"
+                        Visible: =If(ctxFrmMode = 1, false, true)
+                        Width: =200
+            - conGEDEmploi:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =varConBorderColor
+                  BorderStyle: =varConBorderStyle
+                  BorderThickness: =varConBorderThickness
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Visible: =If(ctxFrmMode = 1, false, true)
+                  Width: =Parent.Width - 50
+                Children:
+                  - galGEDSuivi_1:
+                      Control: ModernCardGallery@1.1.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        CardHeight: =Parent.Height-17
+                        Description: =ThisItem.'Balise de couleur'
+                        FillPortions: =1
+                        HeaderImage: =
+                        Image: =ThisItem.Miniature.Large
+                        Items: |-
+                          =Filter(
+                              var_GEDCFL,
+                              Id_Emploi = ctxEmploiSelected.ID
+                          )
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        MinCardWidth: =130
+                        Selectable: =false
+                        Subtitle: =ThisItem.'ID de ressource de conformité'
+                        Title: =ThisItem.'Nom de fichier avec l’extension'
+                        TitleSize: =12
+                        Visible: =If(ctxFrmMode = 1, false, true)
+      - cptBaseDocEmploi:
+          Control: CanvasComponent
+          ComponentName: cptBaseDoc
+          Properties:
+            Btn_Dismiss: |-
+              =UpdateContext({ctxBaseDocEmploi: false})
+            Btn_Save: |-
+              =// Formule pour mettre la date et heure de création dans le nom du document
+              UpdateContext({ctxNomDoc:First(Split(First(cptBaseDocEmploi.attGED).DisplayName,".")).Value&"-"&Text(Now(),"yyyy-mm-dd-hh_mm_ss") &"."& Last(Split(First(cptBaseDocEmploi.attGED).DisplayName,".")).Value});
+
+              // Teste pour voir si le flux PowerAutomate échoue
+              IfError(
+                  'PowerAppV2->Créerunfichier'.Run( // Flux PowerAutomate
+                      cptBaseDocEmploi.drpTypeDocument.Value, // Type du fichier
+                      ctxNomDoc, // Nom d'affiche du fichier sur la liste
+                      varUsagerSelected.ID, // Id_personne
+                      {
+                          contentBytes: First(cptBaseDocEmploi.attGED).Value, // Contenu du fichier
+                          name: ctxNomDoc // Nom du fichier
+                      },
+                      First(cptBaseDocEmploi.attGED).DisplayName, // NomDoc, créé pour que deux fichiers puisse avoir le même nom d'affichage mais ne pas se superposer
+                      {number_2:(ctxEmploiSelected.ID)} // Id_Emploi
+                  ),
+
+                  Notify( // Alerte pour si le flux échoue
+                      "Erreur Power Automate : " & FirstError.Message,
+                      NotificationType.Error
+                  )
+              );
+
+              UpdateContext({ctxRefresh: true});
+              UpdateContext({ctxBaseDocEmploi: false}); // Ferme le pop-up
+              Notify("La pièce jointe à été envoyé avec succès.");
+            Height: =App.Height
+            Visible: =ctxBaseDocEmploi
+            Width: =App.Width
+      - tmrEmploi:
+          Control: Timer@2.1.1
+          Properties:
+            Duration: =5000
+            OnTimerEnd: |-
+              =Refresh(var_GEDCFL);
+              UpdateContext({ctxRefresh: false})
+            Reset: =!ctxRefresh
+            Start: =ctxRefresh
+            Visible: =false
+            X: =623
+            Y: =20

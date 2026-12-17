@@ -1,0 +1,100 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cptEnregistrement:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Hauteur_Composant:
+        PropertyKind: Input
+        DisplayName: Hauteur_Composant
+        Description: Permet de définir la hauteur du composant.
+        DataType: Number
+        Default: =100
+      OnSelect_Enregistrer:
+        PropertyKind: Event
+        DisplayName: OnSelect_Enregistrer
+        Description: Action réalisé par le bouton "Enregistrer"
+        ReturnType: Text
+        Default: ="Texte"
+      OnSelect_annuler:
+        PropertyKind: Event
+        DisplayName: OnSelect_annuler
+        Description: Action réalisé par le bouton "Annuler"
+        ReturnType: Text
+        Default: ="Texte"
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      Height: =cptEnregistrement.Hauteur_Composant
+      Width: =App.Width
+    Children:
+      - conEnregistrement:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =40
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =14
+            PaddingRight: =15
+            Width: =Parent.Width
+          Children:
+            - btnCancel:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.End
+                  Appearance: =ButtonAppearance.Secondary
+                  Icon: ="Dismiss"
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: =cptEnregistrement.OnSelect_annuler()
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Text: ="Annuler"
+                  Width: =300
+            - btnSave:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.End
+                  BasePaletteColor: =RGBA(8, 222, 8, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  Icon: ="Save"
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: =cptEnregistrement.OnSelect_Enregistrer()
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Text: ="Enregistrer"
+                  Width: =300
+      - shpRectangleLine:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(172, 172, 172, 1)
+            Height: =1
+            Width: =Parent.Width
+      - lblErreurEnregistrement:
+          Control: ModernText@1.0.2
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 0, 0, 1)
+            Text: ="Veuillez enregistrer vos modifications ou annuler avant de quitter l'écran."
+            Visible: |-
+              =If(cptEnregistrement.Height = 60,
+                  false,
+                  true
+              )
+            Width: =Parent.Width
+            Y: =(btnCancel.Y - Self.Height) / 2

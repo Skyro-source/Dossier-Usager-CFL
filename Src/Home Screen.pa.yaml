@@ -1,0 +1,862 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Home Screen:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      ImagePosition: =ImagePosition.Center
+    Children:
+      - imgBgHome:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootHome1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            Width: =App.Width
+          Children:
+            - cptTitleHome:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  Height: =60
+                  OnSelect_Notifications: =Navigate('Notifications Screen')
+                  Titre: ="Dossier Usagers"
+                  Width: =App.Width
+            - conRootHome2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(247, 247, 247, 0.65)
+                  FillPortions: =0
+                  Height: =App.Height-cptTitleHome.Height
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =5
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingLeft: =
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =App.Width
+                Children:
+                  - cptNameDossierHome:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        Height: =60
+                        OnSelect_BackHome: ="Texte"
+                        TitreDossier: ="Bienvenue, " & User().FullName
+                        Width: =Parent.Width-35
+                  - conTransmission:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =10
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =5
+                        PaddingLeft: =40
+                        PaddingRight: =40
+                        PaddingTop: =1
+                      Children:
+                        - conTransmissionWrapper:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =varConBorderColor
+                              BorderStyle: =varConBorderStyle
+                              BorderThickness: =varConBorderThickness
+                              DropShadow: =DropShadow.Semilight
+                              Fill: =RGBA(255, 255, 255, 1)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              RadiusBottomLeft: =15
+                              RadiusBottomRight: =15
+                              RadiusTopLeft: =15
+                              RadiusTopRight: =15
+                            Children:
+                              - conImg:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =
+                                    BorderStyle: =
+                                    BorderThickness: =
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =12
+                                    PaddingTop: =12
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =imgTransmission.Width
+                                  Children:
+                                    - conImgWrapper:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =varConBorderColor
+                                          BorderStyle: =varConBorderStyle
+                                          BorderThickness: =varConBorderThickness
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          Width: =
+                                        Children:
+                                          - imgTransmission:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderColor: =varConBorderColor
+                                                BorderStyle: =varConBorderStyle
+                                                BorderThickness: =varConBorderThickness
+                                                Height: =Parent.Height
+                                                Image: =interieur
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Width: =imgTransmission.Height
+                              - conLastReport:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =12
+                                    PaddingLeft: =2
+                                    PaddingRight: =2
+                                    PaddingTop: =12
+                                  Children:
+                                    - conLastReportWrapper:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(109, 49, 162, 1)
+                                          BorderStyle: =varConBorderStyle
+                                          BorderThickness: =varConBorderThickness
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingLeft: =5
+                                          PaddingRight: =5
+                                          PaddingTop: =5
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                        Children:
+                                          - conLastReportTitleElements:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =
+                                                BorderStyle: =
+                                                BorderThickness: =
+                                                DropShadow: =DropShadow.None
+                                                FillPortions: =0
+                                                Height: =lblLastReport_2.Height
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                RadiusBottomLeft: =0
+                                                RadiusBottomRight: =0
+                                                RadiusTopLeft: =0
+                                                RadiusTopRight: =0
+                                                Width: =Parent.Width
+                                                X: =5
+                                              Children:
+                                                - icoLastReport_2:
+                                                    Control: ModernIcon@1.1.3
+                                                    Properties:
+                                                      Icon: ="BookClock"
+                                                      IconColor: =RGBA(109, 49, 162, 1)
+                                                      IconStyle: =IconStyle.Filled
+                                                      LayoutMinHeight: =16
+                                                      LayoutMinWidth: =16
+                                                - lblLastReport_2:
+                                                    Control: ModernText@1.0.2
+                                                    Properties:
+                                                      BorderStyle: =BorderStyle.None
+                                                      Color: =RGBA(109, 49, 162, 1)
+                                                      FillPortions: =1
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =36
+                                                      Size: =18
+                                                      Text: ="Dernière transmission"
+                                                      X: =1108
+                                                      Y: =44
+                                          - shpUnderline:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Fill: =RGBA(109, 49, 162, 1)
+                                                Height: =1
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Width: =Parent.Width-10
+                                                X: =40
+                                                Y: =40
+                                          - htmLastReport:
+                                              Control: HtmlViewer@2.1.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                BorderColor: =
+                                                BorderThickness: =
+                                                Fill: =RGBA(255, 255, 255, 1)
+                                                FillPortions: =1
+                                                HtmlText: |-
+                                                  =First(
+                                                      Sort(var_Reporting, 'Date du rapport', SortOrder.Descending)  
+                                                  ).Description
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =10
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                X: =40
+                                                Y: =40
+                              - conLiaison:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =
+                                    BorderStyle: =
+                                    BorderThickness: =
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =12
+                                    PaddingLeft: =2
+                                    PaddingRight: =2
+                                    PaddingTop: =12
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Icon1.Width
+                                    X: =40
+                                    Y: =40
+                                  Children:
+                                    - conLiaisonWrapper:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(109, 49, 162, 1)
+                                          BorderStyle: =varConBorderStyle
+                                          BorderThickness: =varConBorderThickness
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          Width: =166
+                                        Children:
+                                          - imgLiaison:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderColor: =varConBorderColor
+                                                BorderStyle: =varConBorderStyle
+                                                BorderThickness: =varConBorderThickness
+                                                Height: =Parent.Height-btnLiaison.Height
+                                                Image: =cahier_de_liaison2
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Width: =imgLiaison.Height
+                                          - Icon1:
+                                              Control: ModernIcon@1.1.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Fill: =RGBA(109, 49, 162, 1)
+                                                Height: =Parent.Height-btnLiaison.Height
+                                                Icon: ="BookContacts"
+                                                IconColor: =RGBA(255, 255, 255, 1)
+                                                IconStyle: =IconStyle.Filled
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =5
+                                                PaddingLeft: =5
+                                                PaddingRight: =5
+                                                PaddingTop: =5
+                                                Visible: =false
+                                                Width: =Icon1.Height
+                                          - btnLiaison:
+                                              Control: ModernButton@1.0.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Secondary
+                                                Color: =RGBA(109, 49, 162, 1)
+                                                Height: =40
+                                                Icon: ="BookContacts"
+                                                IconStyle: =IconStyle.Filled
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                OnSelect: =Navigate('Report Screen')
+                                                Size: =13
+                                                Text: ="Cahier de liaison"
+                                                Width: =Parent.Width
+                              - conPartenaires:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =
+                                    BorderStyle: =
+                                    BorderThickness: =
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =12
+                                    PaddingLeft: =2
+                                    PaddingRight: =2
+                                    PaddingTop: =12
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Icon1_1.Width
+                                    X: =40
+                                    Y: =40
+                                  Children:
+                                    - conPartenairesWrapper:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(255, 191, 0, 1)
+                                          BorderStyle: =varConBorderStyle
+                                          BorderThickness: =varConBorderThickness
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          Width: =166
+                                        Children:
+                                          - imgPartenaires:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderColor: =varConBorderColor
+                                                BorderStyle: =varConBorderStyle
+                                                BorderThickness: =varConBorderThickness
+                                                Height: =Parent.Height-btnPartenaires.Height
+                                                Image: =mains6
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Width: =imgPartenaires.Height
+                                          - Icon1_1:
+                                              Control: ModernIcon@1.1.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Fill: =RGBA(255, 191, 0, 1)
+                                                Height: =Parent.Height-btnPartenaires.Height
+                                                Icon: ="People"
+                                                IconColor: =RGBA(255, 255, 255, 1)
+                                                IconStyle: =IconStyle.Filled
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =5
+                                                PaddingLeft: =5
+                                                PaddingRight: =5
+                                                PaddingTop: =5
+                                                Visible: =false
+                                                Width: =Icon1_1.Height
+                                          - btnPartenaires:
+                                              Control: ModernButton@1.0.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Secondary
+                                                Color: =RGBA(255, 191, 0, 1)
+                                                Height: =40
+                                                Icon: ="People"
+                                                IconStyle: =IconStyle.Filled
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                OnSelect: =Navigate('Partenaires Screen')
+                                                Size: =13
+                                                Text: ="Partenaires"
+                                                Width: =Parent.Width
+                  - conHeader:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =65
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =40
+                        PaddingRight: =40
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.Width
+                        X: =40
+                        Y: =40
+                      Children:
+                        - conHeaderWrapper:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =varConBorderColor
+                              BorderStyle: =varConBorderStyle
+                              BorderThickness: =varConBorderThickness
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =Parent.Width
+                            Children:
+                              - Icon2:
+                                  Control: ModernIcon@1.1.3
+                                  Properties:
+                                    Icon: ="Filter"
+                                    IconColor: =RGBA(84, 158, 227, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                              - lblAccompagnement:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    Color: =RGBA(84, 158, 227, 1)
+                                    Height: =60
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =
+                                    PaddingLeft: =
+                                    PaddingRight: =
+                                    PaddingTop: =
+                                    Text: ="Filtrer la liste:"
+                                    Width: =100
+                                    X: =40
+                                    Y: =40
+                              - drpAccompagnement:
+                                  Control: ModernCombobox@1.1.3
+                                  Properties:
+                                    DefaultSelectedItems: =FirstN(fxStatutAccompagnement.Text)
+                                    InputTextPlaceholder: ="Filtrer la liste"
+                                    ItemDisplayText: =ThisItem.Text
+                                    Items: =fxStatutAccompagnement
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnChange: =Set(varFileActive, drpAccompagnement.Selected.Value)
+                                    SelectMultiple: =false
+                                    X: =40
+                                    Y: =40
+                              - drpReferentFiltre:
+                                  Control: ModernCombobox@1.1.3
+                                  Properties:
+                                    InputTextPlaceholder: ="Filter par référent"
+                                    ItemDisplayText: =ThisItem.DisplayName
+                                    Items: =ColUsersService
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnChange: =
+                                    SelectMultiple: =false
+                              - padding:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    FillPortions: =1
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: =
+                              - btnRefresh:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Transparent
+                                    Height: =40
+                                    Icon: ="ArrowClockwise"
+                                    IconStyle: =IconStyle.Filled
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =Refresh([@var_PersonnesAccompagnesCFL])
+                                    Size: =18
+                                    Text: =
+                                    Width: =40
+                              - btnCreer:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Center
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =36
+                                    Icon: ="Add"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =Set(varUsagerSelected, Blank()); Navigate('Infos. generales Screen')
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    Size: =16
+                                    Text: ="Nouveau"
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Visible: =false
+                                    Width: =135
+                  - conDgHome:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Height: =600
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =40
+                        PaddingRight: =40
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - conDgHomeWrapper:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =varConBorderColor
+                              BorderStyle: =varConBorderStyle
+                              BorderThickness: =varConBorderThickness
+                              DropShadow: =DropShadow.Semibold
+                              Fill: =varConTransparentBG
+                              FillPortions: =0
+                              Height: =Parent.Height - 20
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =12
+                              RadiusBottomLeft: =15
+                              RadiusBottomRight: =15
+                              RadiusTopLeft: =15
+                              RadiusTopRight: =15
+                              Width: =1366
+                            Children:
+                              - conDgHomeTitleElements:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =50
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    PaddingLeft: =5
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Parent.Width
+                                    X: =10
+                                  Children:
+                                    - icoListeUsagers:
+                                        Control: ModernIcon@1.1.3
+                                        Properties:
+                                          Icon: ="Person"
+                                          IconColor: =RGBA(124, 199, 103, 1)
+                                          IconStyle: =IconStyle.Filled
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                    - lblListeUsagers:
+                                        Control: ModernText@1.0.2
+                                        Properties:
+                                          Color: =RGBA(124, 199, 103, 1)
+                                          FillPortions: =
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: ="Liste des usagers"
+                                          Width: =Parent.Width
+                              - lblUsagersCount:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    PaddingLeft: =25
+                                    Text: |-
+                                      ="Total usagers : " & (dgUsagers.ItemsCount)
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Width: =200
+                                    X: =40
+                                    Y: =40
+                              - conDgUsagers:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                  Children:
+                                    - dgUsagers:
+                                        Control: ModernDataGrid@1.8.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          BorderColor: =varConBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varConBorderThickness
+                                          Fill: =RGBA(255, 255, 255, 0)
+                                          Items: |-
+                                            =// Filtrer la liste en fonction du statut d'accompagnement
+
+                                            If(varFileActive = "Current", // Accompagnement en cours
+                                                Filter(
+                                                    var_PersonnesAccompagnesCFL, // Source de données sous forme de variable
+
+                                                    // Filtre pour que la date soit inférieure ou égale à aujourd'hui et que la date de sortie ne soit pas vide et également supérieure ou égale à aujourd'hui
+                                                    'Date d''admission' <= Today() 
+                                                    && ('Date de sortie' = Blank() || 'Date de sortie' >= Today())
+
+                                                    /** Filtre en fonction du référent 
+                                                        - En fonction du nom d'affichage du référent
+                                                        - Condition pour si un usager n'a pas de référent
+                                                        - Condition additionnelle pour le démarrage de l'application
+                                                    */
+                                                    && (
+                                                        Référent.DisplayName = drpReferentFiltre.Selected.DisplayName || IsEmpty(drpReferentFiltre.SelectedItems) || drpReferentFiltre.Selected.DisplayName=Blank()
+                                                    )
+
+                                                ),
+
+                                                varFileActive = "Incoming", // Accompagnement à venir
+                                                Filter(
+                                                    var_PersonnesAccompagnesCFL, 
+                                                    'Date d''admission' > Today() // Filtre les usagers dont la date d'admission est supérieure à aujourd'hui
+                                                    && (Référent.DisplayName = drpReferentFiltre.Selected.DisplayName || IsEmpty(drpReferentFiltre.SelectedItems))
+                                                ),
+
+                                                varFileActive = "Finished", // Accompagnement terminé
+                                                Filter(
+                                                    var_PersonnesAccompagnesCFL, 
+                                                    'Date de sortie' <> Blank() && 'Date de sortie' < Today() // Filtre les usagers dont la date de sortie n'est pas vide et inférieure à aujourd'hui
+                                                    && (Référent.DisplayName = drpReferentFiltre.Selected.DisplayName || IsEmpty(drpReferentFiltre.SelectedItems))
+                                                ),
+
+                                                varFileActive = "All", // Tout les éléments
+                                                Filter(
+                                                    var_PersonnesAccompagnesCFL,
+                                                    (Référent.DisplayName = drpReferentFiltre.Selected.DisplayName || IsEmpty(drpReferentFiltre.SelectedItems))
+                                                )
+                                            )
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnChange: =
+                                          PaddingLeft: =5
+                                          PaddingRight: =5
+                                          PaddingTop: =5
+                                          Pagination: =Pagination.Auto
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          SelectMultiple: =false
+                                        Children:
+                                          - dgcBtn:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Button
+                                              IsLocked: true
+                                              Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                FieldDisplayName: ="%DATACARD_FIELD_DISPLAYNAME.ID%"
+                                                FieldName: ="ID"
+                                                FieldVariantName: ="buttonColumn"
+                                                Icon: ="ChevronRight"
+                                                OnSelect: |-
+                                                  =Set(varUsagerSelected, ThisItem); 
+                                                  Navigate(
+                                                      'Infos. generales Screen', 
+                                                      ScreenTransition.None,
+                                                      {ctxEnregistrement : false}
+                                                      )
+                                                Text: =%QUALIFIED_DATACARD_FIELD_VALUE.ID%
+                                                Width: =44
+                                          - dgcDateSortie:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de sortie"
+                                                FieldName: ="Datedesortie"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de sortie'
+                                                Width: =Parent.Width*0.12
+                                          - dgcDateAdmission:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date d'admission"
+                                                FieldName: ="Datedadmission"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date d''admission'
+                                                Width: =Parent.Width*0.11
+                                          - dgcAdresse:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Adresse"
+                                                FieldName: ="Adresse"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Adresse
+                                                Width: =Parent.Width*0.25
+                                          - dgcTelephone:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Téléphone"
+                                                FieldName: ="T_x00e9_l_x00e9_phone"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Téléphone
+                                                Width: =Parent.Width*0.1
+                                          - dgcCoReferent:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Co-Référent"
+                                                FieldName: ="Co_x002d_R_x00e9_f_x00e9_rent"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: |
+                                                  =Upper(
+                                                      Replace(
+                                                          Left(
+                                                              ThisItem.'Co-Référent'.Email
+                                                              ,3
+                                                          )
+                                                      ,2,1,"")
+                                                      )
+                                                Width: =Parent.Width*0.07
+                                          - dgcReferent:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Référent"
+                                                FieldName: ="R_x00e9_f_x00e9_rent"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: |-
+                                                  =Upper(
+                                                      Replace(
+                                                          Left(
+                                                              ThisItem.Référent.Email
+                                                              ,3
+                                                          )
+                                                      ,2,1,"")
+                                                      )
+                                                Width: =Parent.Width*0.06
+                                          - dgcNomPrenom:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Nom et prénom"
+                                                FieldName: ="Nom_x0020_et_x0020_pr_x00e9_nom"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Nom et prénom'
+                                                Width: =Parent.Width*0.14
+                                                Wrap: =true
+                                          - dgcCivilité:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Civilité"
+                                                FieldName: ="Civilit_x00e9_"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Civilité
+                                                Width: =Parent.Width*0.07

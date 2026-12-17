@@ -1,0 +1,381 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Notifications Screen:
+    Children:
+      - imgBgNotifications:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootNotifications:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(247, 247, 247, 0.65)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingLeft: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =App.Width
+          Children:
+            - cptTitleNotifications:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  Height: =60
+                  OnSelect_Notifications: ="Texte"
+                  Titre: ="CFL"
+                  Width: =App.Width
+            - conNotifications:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =10
+                  PaddingLeft: =40
+                  PaddingRight: =40
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cptNameDossierNotifications:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =60
+                        OnSelect_BackHome: =Back();
+                        TitreDossier: ="Notifications"
+                        Width: =700
+                  - conDgNotifications:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 0.75)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =12
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =5
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =
+                      Children:
+                        - conBtnNotifications:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              X: =40
+                              Y: =40
+                            Children:
+                              - chkNotifications:
+                                  Control: ModernCheckbox@1.0.2
+                                  Properties:
+                                    Label: ="Toutes les notifications"
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnCheck: =Set(varNotification, true)
+                                    OnUncheck: =Set(varNotification, false)
+                                    Width: =200
+                                    X: =40
+                                    Y: =40
+                        - conDgNotificationsWrapper:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =15
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =3
+                              PaddingLeft: =3
+                              PaddingRight: =3
+                              PaddingTop: =3
+                              RadiusBottomLeft: =15
+                              RadiusBottomRight: =15
+                              RadiusTopLeft: =15
+                              RadiusTopRight: =15
+                            Children:
+                              - conDgSuiviNotifications:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =varConBorderColor
+                                    BorderStyle: =varConBorderStyle
+                                    BorderThickness: =varConBorderThickness
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                  Children:
+                                    - lblSuivi:
+                                        Control: ModernText@1.0.2
+                                        Properties:
+                                          Align: =Align.Center
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =36
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =18
+                                          Text: ="Suivi"
+                                          Width: =550
+                                    - dgSuiviNotifications:
+                                        Control: ModernDataGrid@1.8.0
+                                        Properties:
+                                          BorderColor: =RGBA(172, 172, 172, 1)
+                                          BorderStyle: =BorderStyle.Solid
+                                          BorderThickness: =0
+                                          Fill: =RGBA(255, 255, 255, 0)
+                                          Height: |-
+                                            =// Ajuste la taille automatiquement en fonction du nombre d'éléments dans le tableau
+                                            100 + dgSuiviNotifications.ItemsCount*50
+                                          Items: |
+                                            =// Vérifie si la checkbox "Toutes les notifications" est activé
+                                            If(varNotification = false,
+                                                Filter( // Filtrer les suivi dont la date de renouvellement est inférieure à une semaine
+                                                    [@var_SuiviPersonnesCFL], 
+                                                    (
+                                                        'Date de renouvellement' <= DateAdd(Today(), 7, TimeUnit.Days) && 'Date de renouvellement' >= Today() // Dans 7 jours à partir de maintenant 
+                                                    ) 
+                                                    && Référent.Email = User().Email // Affiche seulement les suivi de la personne connecté
+                                                ),
+                                                varNotification = true,
+                                                Filter(
+                                                    [@var_SuiviPersonnesCFL], 
+                                                    'Date de renouvellement' <= DateAdd(Today(), 7, TimeUnit.Days) 
+                                                    && 'Date de renouvellement' >= Today() // Dans 7 jours à partir de maintenant 
+                                                )
+                                            )
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =15
+                                          RadiusBottomRight: =15
+                                          RadiusTopLeft: =15
+                                          RadiusTopRight: =15
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - dgcBtnNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Button
+                                              IsLocked: true
+                                              Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                FieldDisplayName: ="%DATACARD_FIELD_DISPLAYNAME.ID%"
+                                                FieldName: ="ID"
+                                                FieldVariantName: ="buttonColumn"
+                                                Icon: ="Edit"
+                                                OnSelect: |-
+                                                  =//UpdateContext({ctxFrmSuivi : true});; // Affiche le formulaire pour créer un nouveau suivi (frmSuivi & cptPopFrmSuivi)
+                                                  UpdateContext({ctxFrmMode : FormMode.Edit}); // Passe le formulaire en mode "Modifier"
+                                                  //UpdateContext({ctxSuiviSelected : ThisItem}) // Permet de savoir quel élément à éditer
+                                                Text: =%QUALIFIED_DATACARD_FIELD_VALUE.ID%
+                                                Width: =65
+                                          - dgcDateRenouvellementNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de renouvellement"
+                                                FieldName: ="Datederenouvellement"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de renouvellement'
+                                                Width: |+
+                                                  =Parent.Width*0.30
+                                          - dgcDemarchesNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: OptionSetArray
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Démarches réalisées"
+                                                FieldName: ="D_x00e9_marchesr_x00e9_alis_x00e"
+                                                FieldVariantName: ="optionSetArrayColumn"
+                                                Text: =Concat(ThisItem.'Démarches réalisées', Value, "; ")
+                                                Width: |+
+                                                  =Parent.Width*0.25
+                                                Wrap: =true
+                                          - dgcReferentNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Référent"
+                                                FieldName: ="R_x00e9_f_x00e9_rent"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Référent.DisplayName
+                                                Width: =Parent.Width*0.20
+                              - conDgDemandeNotifications:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =varConBorderColor
+                                    BorderStyle: =varConBorderStyle
+                                    BorderThickness: =varConBorderThickness
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                  Children:
+                                    - lblDemandeNotifications:
+                                        Control: ModernText@1.0.2
+                                        Properties:
+                                          Align: =Align.Center
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =36
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =18
+                                          Text: ="Demande de logement"
+                                          Width: =550
+                                    - dgDemandeNotifications:
+                                        Control: ModernDataGrid@1.8.0
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 0)
+                                          Height: =50 + dgDemandeNotifications.ItemsCount*50
+                                          Items: |-
+                                            =// Vérifie si la checkbox "Toutes les notifications" est activé
+                                            If(varNotification = false,
+                                                Filter( // Filtrer les suivi dont la date de renouvellement est inférieure à une semaine
+                                                    [@var_DemandeLogementCFL], 
+                                                    (
+                                                        'Date de fin' <= DateAdd(Today(), 7, TimeUnit.Days) && 'Date de fin' >= Today() // Dans 7 jours à partir de maintenant 
+                                                    ) 
+                                                    && Référent.Email = User().Email // Affiche seulement les suivi de la personne connecté
+                                                ),
+                                                varNotification = true,
+                                                Filter(
+                                                    [@var_DemandeLogementCFL], 
+                                                    'Date de fin' <= DateAdd(Today(), 7, TimeUnit.Days) 
+                                                    && 'Date de fin' >= Today() // Dans 7 jours à partir de maintenant 
+                                                )
+                                            )
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - dgcBtnDemandeNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Button
+                                              IsLocked: true
+                                              Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                FieldDisplayName: ="%DATACARD_FIELD_DISPLAYNAME.ID%"
+                                                FieldName: ="ID"
+                                                FieldVariantName: ="buttonColumn"
+                                                Icon: ="Edit"
+                                                OnSelect: |-
+                                                  =//UpdateContext({ctxFrmDemande : true});;
+                                                  //UpdateContext({ctxFrmLogement : true});;
+                                                  UpdateContext({ctxFrmMode : FormMode.Edit});
+                                                  //UpdateContext({ctxDemandeSelected : ThisItem})
+                                                Text: =%QUALIFIED_DATACARD_FIELD_VALUE.ID%
+                                                Width: =30
+                                          - dgcDateFinNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Date de fin"
+                                                FieldName: ="Datedefin"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.'Date de fin'
+                                          - dgcReferentDemandeNotifications:
+                                              Control: ModernDataGridColumn@1.2.0
+                                              Variant: Textual
+                                              IsLocked: true
+                                              Properties:
+                                                FieldDisplayName: ="Référent"
+                                                FieldName: ="R_x00e9_f_x00e9_rent"
+                                                FieldVariantName: ="textualColumn"
+                                                Text: =ThisItem.Référent.DisplayName
+      - cptPopSuppressionNotifications:
+          Control: CanvasComponent
+          ComponentName: cptPopSuppression
+          Properties:
+            Height: =App.Height
+            OnSelect_No: |-
+              =UpdateContext({ctxDelete : false}); // Masque le composant
+            OnSelect_Yes: |-
+              =Remove(var_SuiviPersonnesCFL, dgSuivi.SelectedItems); // Supprime le/les élément(s) sélectionné du SharePoint
+              Refresh(var_SuiviPersonnesCFL); // Rafraichit le SharePoint
+              UpdateContext({ctxDelete : false}); // Masque le composant
+            Visible: =ctxDelete
+            Width: =App.Width
+      - cptPopFrmNotifications:
+          Control: CanvasComponent
+          ComponentName: cptPopFrm
+          Properties:
+            Frm_Titre: |-
+              =If(ctxFrmMode = 1,
+                  "Nouvel élément",
+                  ctxFrmMode = 0, "Modifier l'élément"
+              )
+            Height: =App.Height
+            OnSelect_Dismiss: "=UpdateContext({ctxFrmPartenaire : false}); // Masque le composant et le formulaire\r\nUpdateContext({ctxFrmMode : FormMode.View}) // Passe le formulaire en mode \"Vue\" "
+            OnSelect_Save: |-
+              =Refresh(var_Partenaires); // Rafrachit les données
+              UpdateContext({ctxFrmPartenaire:  false}); // Masque le formulaire et le composant
+              UpdateContext({ctxFrmMode: FormMode.View}); // Passe le formulaire en mode "Vue"
+            Visible: =ctxFrmPartenaire
+            Width: =App.Width

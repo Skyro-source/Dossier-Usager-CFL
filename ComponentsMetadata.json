@@ -1,0 +1,60 @@
+{
+  "Components": [
+    {
+      "Name": "cptTitle",
+      "TemplateName": "c8b34ac84fb64a6db338d3e38b1e93c3",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptNameDossier",
+      "TemplateName": "8616ab9c544c47bf9c6cdecb87baa8b4",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptOnglets",
+      "TemplateName": "166c9abd3a6c434e8d4779cb6a4d3699",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptPopSuppression",
+      "TemplateName": "985706cb17364503a185ec6067243be9",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptEnregistrement",
+      "TemplateName": "4f28dcc4fce34e63b07dc54ff26e6d35",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptPopFrm",
+      "TemplateName": "f893c0d075d945c093daf7320888ef3a",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    },
+    {
+      "Name": "cptBaseDoc",
+      "TemplateName": "9a5d225ff90d46efa5de2e81ade69a02",
+      "Description": "",
+      "AllowCustomization": true,
+      "IsWidget": false,
+      "AllowAccessToGlobals": true
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cptBaseDoc:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Btn_Dismiss:
+        PropertyKind: Event
+        DisplayName: Btn_Dismiss
+        Description: Propriété pour fermer le panneau
+        ReturnType: Text
+        Default: =
+      Btn_Save:
+        PropertyKind: Event
+        DisplayName: Btn_Save
+        Description: Fonction pour envoyer les documents sur le SharePoint.
+        ReturnType: Text
+        Default: =
+      ResetChamps:
+        PropertyKind: Action
+        DisplayName: ResetChamps
+        Description: Fonction pour réinitialiser les champs du formulaire
+        ReturnType: None
+      attGED:
+        PropertyKind: Output
+        DisplayName: attGED
+        Description: Sortie de l'attachement de attGED
+        DataType: Table
+      drpTypeDocument:
+        PropertyKind: Output
+        DisplayName: drpTypeDocument
+        Description: Contenu de drpTypeDocument
+        DataType: Record
+    Properties:
+      Height: =App.Height
+      ResetChamps: |-
+        =Reset(drpTypeDocument);
+        Reset(attGED);
+      Width: =App.Width
+      attGED: =attGED.Attachments
+      drpTypeDocument: =drpTypeDocument.Selected
+    Children:
+      - conRootBaseDoc:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.5)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            Width: =App.Width
+          Children:
+            - conBaseDoc:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(172, 172, 172, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =varBgColor
+                  FillPortions: =0
+                  Height: =500
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Width: =450
+                  X: =40
+                  Y: =40
+                Children:
+                  - conBaseDocTitle:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =lblBaseDoc.Height + 10
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =
+                        RadiusBottomRight: =
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - lblBaseDoc:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Center
+                              AutoHeight: =true
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =18
+                              Text: ="Ajouter un document"
+                        - btnCancelBaseDoc:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Icon: ="Dismiss"
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =cptBaseDoc.Btn_Dismiss()
+                              Size: =18
+                              Width: =45
+                  - conBaseDocAtt:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =15
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        X: =40
+                        Y: =40
+                      Children:
+                        - attGED:
+                            Control: ModernAttachments@1.5.0
+                            Properties:
+                              AcceptedFileTypes: =[".docx", ".txt", ".doc", ".pdf", ".csv", ".xlsx", ".jpg", ".jpeg", ".png"]
+                              DropShadow: =DropShadow.None
+                              DropZoneText: ="Faites glisser votre fichier ici ou cliquez pour parcourir"
+                              Items: |+
+                                =
+
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              MaxAttachments: =1
+                        - drpTypeDocument:
+                            Control: ModernCombobox@1.1.3
+                            Properties:
+                              Appearance: =varTxtAppearance
+                              BorderColor: =varTxtBorderColor
+                              BorderStyle: =varTxtBorderStyle
+                              BorderThickness: =varTxtBorderThickness
+                              InputTextPlaceholder: ="Sélectionnez le type du document"
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =Choices(var_GEDCFL.'Type document')
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              SelectMultiple: =false
+                        - btnValider:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              DisplayMode: |-
+                                =If(
+                                    CountRows(attGED.Attachments) > 0 && CountRows(drpTypeDocument.SelectedItems) > 0,
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              Icon: ="Save"
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |+
+                                =cptBaseDoc.Btn_Save();
+                              Text: ="Valider"
+                              Width: =128

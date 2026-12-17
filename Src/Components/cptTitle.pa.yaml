@@ -1,0 +1,110 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cptTitle:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      OnSelect_Notifications:
+        PropertyKind: Event
+        DisplayName: OnSelect_Notifications
+        Description: Propriété pour gérer les notifications.
+        ReturnType: Text
+        Default: ="Texte"
+      Titre:
+        PropertyKind: Input
+        DisplayName: TitreHeader
+        Description: Personaliser le titre du Header
+        DataType: Text
+        Default: ="Texte"
+    Properties:
+      Height: =60
+      Width: =App.Width
+    Children:
+      - conTitle:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - htmBgTitle:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  DisplayMode: =DisplayMode.View
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =Parent.Height + 2
+                  HtmlText: ="<div style='margin:0; padding:0; overflow:hidden; width:100%; height:" & (Self.Height - Self.PaddingTop - Self.PaddingBottom - 2) & "px; box-sizing:border-box; background:linear-gradient(90deg,#5e5a64 10%," & varThemeGradient & "100%);'></div>"
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Width: =Parent.Width
+            - conTitleElements:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                Children:
+                  - icoAvatarTitle:
+                      Control: ModernAvatar@1.1.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =45
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =5
+                        PaddingRight: =
+                        Width: =52
+                        X: =40
+                        Y: =40
+                  - lblTitle:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(255, 255, 255, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =60
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =
+                        PaddingLeft: =
+                        PaddingRight: =
+                        PaddingTop: =
+                        Size: =36
+                        Text: ="Dossier Usager CFL"
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =400
+                        Wrap: =false
+                  - Icon3:
+                      Control: ModernIcon@1.1.3
+                      Properties:
+                        Height: =48
+                        Icon: ="Alert"
+                        IconColor: =RGBA(255, 255, 255, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =cptTitle.OnSelect_Notifications()
+                        Width: =60

@@ -1,0 +1,2158 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Infos. generales Screen:
+    Children:
+      - imgBgGen:
+          Control: Image@2.2.3
+          Properties:
+            Height: =700
+            Image: =oiseau_mas_quart_cercle_rouge
+            Width: =700
+            X: =Parent.Width - Self.Width
+            Y: =Parent.Height - Self.Height
+      - conRootGen:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(247, 247, 247, 0.65)
+            Height: =App.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingLeft: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =App.Width
+          Children:
+            - cptTitleGen:
+                Control: CanvasComponent
+                ComponentName: cptTitle
+                Properties:
+                  Height: =60
+                  OnSelect_Notifications: =Navigate('Notifications Screen')
+                  Titre: ="Modification Dossier"
+                  Width: =App.Width
+            - conFrmGen:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =40
+                  PaddingRight: =40
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cptNameDossierGen:
+                      Control: CanvasComponent
+                      ComponentName: cptNameDossier
+                      Properties:
+                        Height: =60
+                        OnSelect_BackHome: |-
+                          =If(ctxEnregistrement,
+                              UpdateContext({ctxAlerteEnregistrement : true}),
+                              Navigate('Home Screen')
+                          )
+                        TitreDossier: ="Dossier de " & (varUsagerSelected.Civilit_x00e9_) & " " & (varUsagerSelected.Nom_x0020_et_x0020_pr_x00e9_nom)
+                        Width: =700
+                  - conFrmGenWrapper:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderColor: =RGBA(172, 172, 172, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 0.76)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                      Children:
+                        - cptOngletsGen:
+                            Control: CanvasComponent
+                            ComponentName: cptOnglets
+                            Properties:
+                              Height: =40
+                              OnSelect_Onglet: |-
+                                =UpdateContext({ctxAlerteEnregistrement : true})
+                              Width: =App.Width
+                              var_Modif: =ctxEnregistrement
+                        - frmGen:
+                            Control: Form@2.4.4
+                            Variant: Modern
+                            Layout: Vertical
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DataSource: =var_PersonnesAccompagnesCFL
+                              Item: =varUsagerSelected
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnFailure: =Notify(frmGen.Error & " | " & frmGen.ErrorKind, NotificationType.Error)
+                              OnSuccess: =Notify("Enregistrement réussi")
+                            Children:
+                              - crdDossierSec:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =40
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - conDossier:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblDossier:
+                                              Control: ModernText@1.0.2
+                                              Properties:
+                                                Color: =RGBA(40, 134, 222, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                PaddingLeft: =10
+                                                Size: =18
+                                                Text: ="Détails du dossier"
+                                                Width: |
+                                                  =Parent.Width
+                                                X: =10
+                                          - shpUnderlineDossier:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =RGBA(40, 134, 222, 1)
+                                                Height: =1
+                                                Width: =Parent.Width-30
+                                                X: =10
+                                                Y: =32
+                              - crdNFoyerSoft:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="N_x00b0__x0020_Foyer_x0027_Soft"
+                                    Default: =ThisItem.'N° Foyer''Soft'
+                                    DisplayMode: =DisplayMode.View
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,N_x00b0__x0020_Foyer_x0027_Soft)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, N_x00b0__x0020_Foyer_x0027_Soft)
+                                    Required: =false
+                                    Update: =txtNFoyerSoft.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =1
+                                  Children:
+                                    - lblNFoyerSoft:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtNFoyerSoft:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Color: =varUnclickableColor
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          Fill: =varUnclickableFill
+                                          MaxLength: =Parent.MaxLength
+                                          Placeholder: =
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblNFoyerSoft.Y + lblNFoyerSoft.Height + 4
+                                    - ErrorMessageNFoyerSoft:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtNFoyerSoft.Y + txtNFoyerSoft.Height
+                                    - StarVisibleNFoyerSoft:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblNFoyerSoft.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblNFoyerSoft.Y
+                              - crdReferent:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxEdit
+                                  Properties:
+                                    DataField: ="R_x00e9_f_x00e9_rent"
+                                    Default: =ThisItem.Référent
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,R_x00e9_f_x00e9_rent)
+                                    Required: =false
+                                    Update: |-
+                                      ={
+                                          Claims: "i:0#.f|membership|" & drpReferent.Selected.Mail,
+
+                                          DisplayName: drpReferent.Selected.DisplayName,
+
+                                          Email: drpReferent.Selected.Mail
+                                      }
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =1
+                                  Children:
+                                    - lblReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpReferent:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.DisplayName
+                                          Items: =ColUsersService
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblReferent.Y + lblReferent.Height + 4
+                                    - ErrorMessageReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpReferent.Y + drpReferent.Height
+                                    - StarVisibleReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblReferent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblReferent.Y
+                              - crdCoReferent:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxEdit
+                                  Properties:
+                                    DataField: ="Co_x002d_R_x00e9_f_x00e9_rent"
+                                    Default: =ThisItem.'Co-Référent'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Co_x002d_R_x00e9_f_x00e9_rent)
+                                    Required: =false
+                                    Update: |-
+                                      ={
+                                          Claims: "i:0#.f|membership|" & drpCoReferent.Selected.Mail,
+
+                                          DisplayName: drpCoReferent.Selected.DisplayName,
+
+                                          Email: drpCoReferent.Selected.Mail
+                                      }
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =1
+                                  Children:
+                                    - lblCoReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpCoReferent:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.DisplayName
+                                          Items: =ColUsersService
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblCoReferent.Y + lblCoReferent.Height + 4
+                                    - ErrorMessageCoReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpCoReferent.Y + drpCoReferent.Height
+                                    - StarVisibleCoReferent:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblCoReferent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblCoReferent.Y
+                              - crdModifie:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualView
+                                  Properties:
+                                    DataField: ="Modified"
+                                    Default: =ThisItem.Modifié
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Modified)
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =2
+                                  Children:
+                                    - lblModifie:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: ="Dernière mise à jour"
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtModifie:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          Fill: =varUnclickableFill
+                                          Placeholder: =
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblModifie.Y + lblModifie.Height + 4
+                              - crdModifiePar:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxView
+                                  Properties:
+                                    DataField: ="Editor"
+                                    Default: =ThisItem.'Modifié par'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Editor)
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =2
+                                  Children:
+                                    - lblModifiePar:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpModifiePar:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =DisplayMode.Disabled
+                                          InputTextPlaceholder: =""
+                                          ItemDisplayText: =ThisItem.DisplayName
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Editor)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblModifiePar.Y + lblModifiePar.Height + 4
+                              - crdOrienteur:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Orienteur"
+                                    Default: =ThisItem.Orienteur
+                                    DisplayMode: =DisplayMode.View
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Orienteur)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Orienteur)
+                                    Required: =false
+                                    Update: =txtOrienteur.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =2
+                                  Children:
+                                    - lblOrienteur:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtOrienteur:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          MaxLength: =Parent.MaxLength
+                                          Placeholder: =
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblOrienteur.Y + lblOrienteur.Height + 4
+                                    - ErrorMessageOrienteur:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtOrienteur.Y + txtOrienteur.Height
+                                    - StarVisibleOrienteur:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblOrienteur.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblOrienteur.Y
+                              - crdDateAdmission:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernDateEdit
+                                  Properties:
+                                    DataField: ="Datedadmission"
+                                    Default: =ThisItem.'Date d''admission'
+                                    DisplayMode: =DisplayMode.View
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Datedadmission)
+                                    Required: =false
+                                    Update: =dteDateAdmission.SelectedDate
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =3
+                                  Children:
+                                    - lblDateAdmission:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - dteDateAdmission:
+                                        Control: ModernDatePicker@1.0.2
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          DefaultDate: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          Fill: =varUnclickableFill
+                                          IsEditable: =true
+                                          Placeholder: =""
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblDateAdmission.Y + lblDateAdmission.Height + 4
+                                    - ErrorMessageDateAdmission:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =dteDateAdmission.Y + dteDateAdmission.Height
+                                    - StarVisibleDateAdmission:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblDateAdmission.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblDateAdmission.Y
+                              - crdDateSortie:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernDateEdit
+                                  Properties:
+                                    DataField: ="Datedesortie"
+                                    Default: =ThisItem.'Date de sortie'
+                                    DisplayMode: =DisplayMode.View
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Datedesortie)
+                                    Required: =false
+                                    Update: =dteDateSortie.SelectedDate
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =3
+                                  Children:
+                                    - lblDateSortie:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - dteDateSortie:
+                                        Control: ModernDatePicker@1.0.2
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          DefaultDate: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          Fill: =RGBA(255, 191, 0, 1)
+                                          IsEditable: =true
+                                          Placeholder: =""
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblDateSortie.Y + lblDateSortie.Height + 4
+                                    - ErrorMessageDateSortie:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =dteDateSortie.Y + dteDateSortie.Height
+                                    - StarVisibleDateSortie:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblDateSortie.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblDateSortie.Y
+                              - crdInfosGenSec:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =40
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =4
+                                  Children:
+                                    - conGen:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblGen:
+                                              Control: ModernText@1.0.2
+                                              Properties:
+                                                Color: =RGBA(52, 152, 47, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                PaddingLeft: =10
+                                                Size: =18
+                                                Text: ="Infos. générales"
+                                                Width: |
+                                                  =Parent.Width
+                                                X: =10
+                                          - shpUnderlineGen:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =RGBA(52, 152, 47, 1)
+                                                Height: =1
+                                                Width: =Parent.Width-30
+                                                X: =10
+                                                Y: =32
+                              - crdCivilite:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Civilit_x00e9_"
+                                    Default: =ThisItem.Civilité
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Civilit_x00e9_)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Civilit_x00e9_)
+                                    Required: =false
+                                    Update: =txtCivilite.Text
+                                    Width: |+
+                                      =Parent.Width*0.33
+                                    X: =0
+                                    Y: =5
+                                  Children:
+                                    - lblCivilite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtCivilite:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblCivilite.Y + lblCivilite.Height + 4
+                                    - ErrorMessageCivilite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtCivilite.Y + txtCivilite.Height
+                                    - StarVisibleCivilite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblCivilite.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblCivilite.Y
+                              - crdNom:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Nom"
+                                    Default: =ThisItem.Nom
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Nom)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Nom)
+                                    Required: =false
+                                    Update: =txtNom.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =5
+                                  Children:
+                                    - lblNom:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtNom:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblNom.Y + lblNom.Height + 4
+                                    - ErrorMessage16:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtNom.Y + txtNom.Height
+                                    - StarVisible16:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblNom.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblNom.Y
+                              - crdPrenom:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Pr_x00e9_nom"
+                                    Default: =ThisItem.Prénom
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Pr_x00e9_nom)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Pr_x00e9_nom)
+                                    Required: =false
+                                    Update: =txtPrenom.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =5
+                                  Children:
+                                    - lblPrenom:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtPrenom:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblPrenom.Y + lblPrenom.Height + 4
+                                    - ErrorMessagePrenom:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtPrenom.Y + txtPrenom.Height
+                                    - StarVisiblePrenom:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblPrenom.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblPrenom.Y
+                              - crdAdresse:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Adresse"
+                                    Default: =ThisItem.Adresse
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Adresse)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Adresse)
+                                    Required: =false
+                                    Update: =txtAdresse.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =6
+                                  Children:
+                                    - lblAdresse:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtAdresse:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblAdresse.Y + lblAdresse.Height + 4
+                                    - ErrorMessageAdresse:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtAdresse.Y + txtAdresse.Height
+                                    - StarVisibleAdresse:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblAdresse.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblAdresse.Y
+                              - crdTelephone:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="T_x00e9_l_x00e9_phone"
+                                    Default: =ThisItem.Téléphone
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,T_x00e9_l_x00e9_phone)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, T_x00e9_l_x00e9_phone)
+                                    Required: =false
+                                    Update: =txtTelephone.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =6
+                                  Children:
+                                    - lblTelephone:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtTelephone:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblTelephone.Y + lblTelephone.Height + 4
+                                    - ErrorMessageTelephone:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtTelephone.Y + txtTelephone.Height
+                                    - StarVisibleTelephone:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblTelephone.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblTelephone.Y
+                              - crdEmail:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Email"
+                                    Default: =ThisItem.Email
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Email)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Email)
+                                    Required: =false
+                                    Update: =txtEmail.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =6
+                                  Children:
+                                    - lblEmail:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtEmail:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblEmail.Y + lblEmail.Height + 4
+                                    - ErrorMessageEmail:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtEmail.Y + txtEmail.Height
+                                    - StarVisibleEmail:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblEmail.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblEmail.Y
+                              - crdProfilMenage:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Profildum_x00e9_nage"
+                                    Default: =ThisItem.'Profil du ménage'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Profildum_x00e9_nage)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Profildum_x00e9_nage)
+                                    Required: =false
+                                    Update: =txtProfilMenage.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =7
+                                  Children:
+                                    - lblProfilMenage:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtProfilMenage:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblProfilMenage.Y + lblProfilMenage.Height + 4
+                                    - ErrorMessageProfilMenage:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtProfilMenage.Y + txtProfilMenage.Height
+                                    - StarVisibleProfilMenage:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblProfilMenage.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblProfilMenage.Y
+                              - crdPlaceHierarchique:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Placeh_x00e9_rarchique"
+                                    Default: =ThisItem.'Place hérarchique'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Placeh_x00e9_rarchique)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Placeh_x00e9_rarchique)
+                                    Required: =false
+                                    Update: =txtPlaceHierarchique.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =7
+                                  Children:
+                                    - lblPlaceHierarchique:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtPlaceHierarchique:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =varTxtAppearance
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblPlaceHierarchique.Y + lblPlaceHierarchique.Height + 4
+                                    - ErrorMessagePlaceHierarchique:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtPlaceHierarchique.Y + txtPlaceHierarchique.Height
+                                    - StarVisiblePlaceHierarchique:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblPlaceHierarchique.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblPlaceHierarchique.Y
+                              - crdDateNaissance:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernDateEdit
+                                  Properties:
+                                    DataField: ="Datedenaissance"
+                                    Default: =ThisItem.'Date de naissance'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Datedenaissance)
+                                    Required: =false
+                                    Update: =dteDateNaissance.SelectedDate
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =7
+                                  Children:
+                                    - lblDateNaissance:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - dteDateNaissance:
+                                        Control: ModernDatePicker@1.0.2
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =varTxtBorderColor
+                                          BorderStyle: =varTxtBorderStyle
+                                          BorderThickness: =varTxtBorderThickness
+                                          Color: =RGBA(0, 0, 0, 1)
+                                          DefaultDate: =Parent.Default
+                                          IsEditable: =true
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblDateNaissance.Y + lblDateNaissance.Height + 4
+                                    - ErrorMessageDateNaissance:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =dteDateNaissance.Y + dteDateNaissance.Height
+                                    - StarVisibleDateNaissance:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblDateNaissance.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblDateNaissance.Y
+                              - crdAdminSec:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =40
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =8
+                                  Children:
+                                    - conAdmin:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblAdmin:
+                                              Control: ModernText@1.0.2
+                                              Properties:
+                                                Color: =RGBA(109, 49, 162, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                PaddingLeft: =10
+                                                Size: =18
+                                                Text: ="Administratif"
+                                                Width: |
+                                                  =Parent.Width
+                                                X: =10
+                                          - shpUnderlineGen_1:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =RGBA(109, 49, 162, 1)
+                                                Height: =1
+                                                Width: =Parent.Width-30
+                                                X: =10
+                                                Y: =32
+                              - crdSituationAdmin:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Situationadministrative"
+                                    Default: =ThisItem.'Situation administrative'
+                                    DisplayMode: =
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Situationadministrative)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Situationadministrative)
+                                    Required: =false
+                                    Update: =txtSituationAdmin.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =9
+                                  Children:
+                                    - lblSituationAdmin:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtSituationAdmin:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          MaxLength: =Parent.MaxLength
+                                          Placeholder: =
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblSituationAdmin.Y + lblSituationAdmin.Height + 4
+                              - crdNationalite:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Nationalit_x00e9_"
+                                    Default: =ThisItem.Nationalité
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Nationalit_x00e9_)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Nationalit_x00e9_)
+                                    Required: =false
+                                    Update: =txtNationalite.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =9
+                                  Children:
+                                    - lblNationalite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtNationalite:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          MaxLength: =Parent.MaxLength
+                                          Placeholder: =
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblNationalite.Y + lblNationalite.Height + 4
+                                    - ErrorMessageNationalite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtNationalite.Y + txtNationalite.Height
+                                    - StarVisibleNationalite:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblNationalite.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblNationalite.Y
+                              - crdMesureProtection:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="Mesuredeprotection"
+                                    Default: =ThisItem.'Mesure de protection'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Mesuredeprotection)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, Mesuredeprotection)
+                                    Required: =false
+                                    Update: =txtMesureProtection.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =9
+                                  Children:
+                                    - lblMesureProtection:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtMesureProtection:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Default: =Parent.Default
+                                          DisplayMode: =DisplayMode.Disabled
+                                          MaxLength: =Parent.MaxLength
+                                          Placeholder: =
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblMesureProtection.Y + lblMesureProtection.Height + 4
+                                    - ErrorMessageMesureProtection:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtMesureProtection.Y + txtMesureProtection.Height
+                                    - StarVisibleMesureProtection:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblMesureProtection.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblMesureProtection.Y
+                              - crdPartenaireJustice:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxMultiSelectEdit
+                                  Properties:
+                                    DataField: ="Partenairejustice0"
+                                    Default: =ThisItem.'Partenaire justice (Partenairejustice0)'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Partenairejustice0)
+                                    Required: =false
+                                    Update: =drpPartenaireJustice.SelectedItems
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =10
+                                  Children:
+                                    - lblPartenaireJustice:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpPartenaireJustice:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Partenairejustice0)
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblPartenaireJustice.Y + lblPartenaireJustice.Height + 4
+                                    - ErrorMessagePartenaireJustice:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpPartenaireJustice.Y + drpPartenaireJustice.Height
+                                    - StarVisiblePartenaireJustice:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblPartenaireJustice.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblPartenaireJustice.Y
+                              - crdMandataireJudiciaire:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxEdit
+                                  Properties:
+                                    DataField: ="Mandataire"
+                                    Default: =ThisItem.'Mandataire judiciaire'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Mandataire)
+                                    Required: =false
+                                    Update: =drpMandataireJudiciaire.Selected
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =10
+                                  Children:
+                                    - lblMandataireJudiciaire:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpMandataireJudiciaire:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Mandataire)
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblMandataireJudiciaire.Y + lblMandataireJudiciaire.Height + 4
+                                    - ErrorMessageMandataireJudiciaire:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpMandataireJudiciaire.Y + drpMandataireJudiciaire.Height
+                                    - StarVisibleMandataireJudiciaire:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblMandataireJudiciaire.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblMandataireJudiciaire.Y
+                              - crdNUD:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernTextualEdit
+                                  Properties:
+                                    DataField: ="NUD"
+                                    Default: =ThisItem.NUD
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,NUD)
+                                    MaxLength: =DataSourceInfo([@var_PersonnesAccompagnesCFL], DataSourceInfo.MaxLength, NUD)
+                                    Required: =false
+                                    Update: =txtNUD.Text
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =10
+                                  Children:
+                                    - lblNUD:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - txtNUD:
+                                        Control: ModernTextInput@1.1.4
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          Default: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          MaxLength: =Parent.MaxLength
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Required: =Parent.Required
+                                          ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblNUD.Y + lblNUD.Height + 4
+                                    - ErrorMessageNUD:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =txtNUD.Y + txtNUD.Height
+                                    - StarVisibleNUD:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblNUD.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblNUD.Y
+                              - crdEmploiSec:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =40
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =11
+                                  Children:
+                                    - conEmploiGen:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblEmploi:
+                                              Control: ModernText@1.0.2
+                                              Properties:
+                                                Color: =RGBA(255, 191, 0, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                PaddingLeft: =10
+                                                Size: =18
+                                                Text: ="Emploi"
+                                                Width: |
+                                                  =Parent.Width
+                                                X: =10
+                                          - shpUnderlineEmploi:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =RGBA(255, 191, 0, 1)
+                                                Height: =1
+                                                Width: =Parent.Width-30
+                                                X: =10
+                                                Y: =32
+                              - crdPartenaireEmploi:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxEdit
+                                  Properties:
+                                    DataField: ="Partenaireemploi"
+                                    Default: =ThisItem.'Partenaire emploi'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Partenaireemploi)
+                                    Required: =false
+                                    Update: =drpPartenaireEmploi.Selected
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =12
+                                  Children:
+                                    - lblPartenaireEmploi:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpPartenaireEmploi:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Partenaireemploi)
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblPartenaireEmploi.Y + lblPartenaireEmploi.Height + 4
+                                    - ErrorMessagePartenaireEmploi:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpPartenaireEmploi.Y + drpPartenaireEmploi.Height
+                                    - StarVisiblePartenaireEmploi:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblPartenaireEmploi.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblPartenaireEmploi.Y
+                              - crdSanteSec:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =40
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =13
+                                  Children:
+                                    - conSante:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblSante:
+                                              Control: ModernText@1.0.2
+                                              Properties:
+                                                Color: =RGBA(9, 33, 98, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                PaddingLeft: =10
+                                                Size: =18
+                                                Text: ="Santé"
+                                                Width: |
+                                                  =Parent.Width
+                                                X: =10
+                                          - shpUnderlineSante:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =RGBA(9, 33, 98, 1)
+                                                Height: =1
+                                                Width: =Parent.Width-30
+                                                X: =10
+                                                Y: =32
+                              - crdPartenaireSante:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxMultiSelectEdit
+                                  Properties:
+                                    DataField: ="Partenairesoin"
+                                    Default: =ThisItem.'Partenaire santé'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Partenairesoin)
+                                    Required: =false
+                                    Update: =drpPartenaireSante.SelectedItems
+                                    Width: =Parent.Width*0.33
+                                    X: =0
+                                    Y: =14
+                                  Children:
+                                    - lblPartenaireSante:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpPartenaireSante:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Partenairesoin)
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblPartenaireSante.Y + lblPartenaireSante.Height + 4
+                                    - ErrorMessagePartenaireSante:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpPartenaireSante.Y + drpPartenaireSante.Height
+                                    - StarVisiblePartenaireSante:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblPartenaireSante.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblPartenaireSante.Y
+                              - crdContrainteSoins:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernComboBoxEdit
+                                  Properties:
+                                    DataField: ="Contraintedesoins"
+                                    Default: =ThisItem.'Contrainte de soins'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,Contraintedesoins)
+                                    Required: =false
+                                    Update: =drpContrainteSoins.Selected
+                                    Width: =Parent.Width*0.33
+                                    X: =1
+                                    Y: =14
+                                  Children:
+                                    - lblContrainteSoins:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - drpContrainteSoins:
+                                        Control: ModernCombobox@1.1.3
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          DefaultSelectedItems: =[Parent.Default]
+                                          DisplayMode: =Parent.DisplayMode
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices([@var_PersonnesAccompagnesCFL].Contraintedesoins)
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblContrainteSoins.Y + lblContrainteSoins.Height + 4
+                                    - ErrorMessageContrainteSoins:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =drpContrainteSoins.Y + drpContrainteSoins.Height
+                                    - StarVisibleContrainteSoins:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblContrainteSoins.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblContrainteSoins.Y
+                              - crdDatePrescriptionIAE:
+                                  Control: TypedDataCard@1.0.8
+                                  Variant: ModernDateEdit
+                                  Properties:
+                                    DataField: ="DatePrescriptionIAE"
+                                    Default: =ThisItem.'Date Prescription IAE'
+                                    DisplayName: =DataSourceInfo([@var_PersonnesAccompagnesCFL],DataSourceInfo.DisplayName,DatePrescriptionIAE)
+                                    Required: =false
+                                    Update: =dteDatePrescriptionIAE.SelectedDate
+                                    Width: =Parent.Width*0.33
+                                    X: =2
+                                    Y: =14
+                                  Children:
+                                    - lblDatePrescriptionIAE:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Parent.DisplayName
+                                          Width: =Parent.Width - 48
+                                          Wrap: =false
+                                          X: =24
+                                          Y: =10
+                                    - dteDatePrescriptionIAE:
+                                        Control: ModernDatePicker@1.0.2
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AccessibleLabel: =Parent.DisplayName
+                                          Appearance: =Appearance.FilledLighter
+                                          BorderColor: =RGBA(214, 221, 224, 1)
+                                          BorderThickness: =1
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DefaultDate: =Parent.Default
+                                          DisplayMode: =Parent.DisplayMode
+                                          IsEditable: =true
+                                          OnChange: |-
+                                            =UpdateContext({ctxEnregistrement : true})
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =lblDatePrescriptionIAE.Y + lblDatePrescriptionIAE.Height + 4
+                                    - ErrorMessageDatePrescriptionIAE:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          Height: =30
+                                          Size: =14
+                                          Text: =Parent.Error
+                                          Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =Parent.Width - 48
+                                          X: =24
+                                          Y: =dteDatePrescriptionIAE.Y + dteDatePrescriptionIAE.Height
+                                    - StarVisibleDatePrescriptionIAE:
+                                        Control: ModernText@1.0.2
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =Color.Red
+                                          Height: =lblDatePrescriptionIAE.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Y: =lblDatePrescriptionIAE.Y
+      - cptEnregistrementGen:
+          Control: CanvasComponent
+          ComponentName: cptEnregistrement
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Hauteur_Composant: |-
+              =If(ctxAlerteEnregistrement,
+                  120,
+                  60
+              )
+            Height: =cptEnregistrementGen.Hauteur_Composant
+            OnSelect_Enregistrer: |-
+              =SubmitForm(frmGen);
+              UpdateContext({ctxEnregistrement: !ctxEnregistrement}); 
+              UpdateContext({ctxAlerteEnregistrement : false})
+            OnSelect_annuler: |-
+              =UpdateContext({ctxEnregistrement: !ctxEnregistrement}); 
+              UpdateContext({ctxAlerteEnregistrement : false});
+              ResetForm(frmGen)
+            Visible: '=ctxEnregistrement '
+            Width: =App.Width
+            Y: =Parent.Height - Self.Height
